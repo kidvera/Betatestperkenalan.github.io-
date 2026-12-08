@@ -10,9 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ==========================================================
-   DAMPING MISSION · IDENTITAS VISUAL GABUNGAN (TAHAP 01 - 03)
-   ========================================================== */
 :root{
   --forest:#1d4d3b; --forest-2:#2c6e53; --leaf:#5fb36a; --teal:#2a9d8f;
   --sun:#ffc23d; --orange:#f2802e; --orange-d:#b95b17; --coral:#ee5b4f;
@@ -31,13 +28,11 @@ body{
   background:linear-gradient(180deg,#8fd3e8 0%,#c9ecf4 42%,#fff1cf 80%) fixed;
   overflow-x:hidden;
 }
-button,input,textarea,select{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 button{touch-action:manipulation}
 [hidden]{display:none!important}
 [tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:4px solid rgba(242,128,46,.55);outline-offset:3px;border-radius:12px}
-
-/* ---------- Dunia latar ---------- */
 .world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .sun{
   position:absolute;top:7%;right:9%;width:84px;height:84px;border-radius:50%;
@@ -55,32 +50,21 @@ button{touch-action:manipulation}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh;min-height:220px}
 @keyframes drift{from{translate:0 0}to{translate:calc(100vw + 400px) 0}}
 @keyframes sunPulse{50%{transform:scale(1.06)}}
-
-/* ---------- Kerangka & Navigasi Tahap ---------- */
 .stage{
   position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
   padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));
 }
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,720px);margin:0 auto 10px;flex-wrap:wrap}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,720px);margin:0 auto 12px}
 .brand{
   display:flex;align-items:center;gap:8px;padding:5px 14px 5px 7px;border-radius:999px;
   background:rgba(255,250,240,.9);box-shadow:0 6px 14px -8px rgba(29,77,59,.6);
   font-family:var(--font-display);font-weight:800;font-size:.9rem;letter-spacing:.06em;color:var(--forest);
 }
 .brand svg{width:26px;height:26px}
-.stage-tabs{display:flex;gap:5px;padding:5px;border-radius:999px;background:rgba(255,250,240,.9);box-shadow:0 6px 14px -8px rgba(29,77,59,.6)}
-.stab{
-  border:0;background:transparent;padding:4px 11px;border-radius:999px;cursor:pointer;
-  font-family:var(--font-display);font-weight:800;font-size:.76rem;color:var(--ink-soft);transition:all .2s var(--ease);
-}
-.stab.active{background:var(--forest);color:#fff6e1}
-.stab.done{color:var(--leaf)}
-.stab[disabled]{opacity:.45;cursor:not-allowed}
 .dots{display:flex;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(255,250,240,.9);box-shadow:0 6px 14px -8px rgba(29,77,59,.6)}
 .dots i{width:10px;height:10px;border-radius:50%;background:#e4d6b6;transition:all .45s var(--ease)}
 .dots i.on{width:28px;background:var(--orange)}
 .dots i.done{background:var(--leaf)}
-
 .screens{flex:1;display:flex;align-items:center;justify-content:center}
 .screen{width:100%;display:flex;justify-content:center}
 .screen.is-active{animation:screenIn .6s var(--ease) both}
@@ -88,8 +72,6 @@ button{touch-action:manipulation}
 .panel{width:min(100%,560px)}
 .panel.wide{width:min(100%,720px)}
 .center{text-align:center}
-
-/* ---------- Tipografi ---------- */
 .eyebrow{
   display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;
   background:var(--forest);color:#fff6e1;font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.14em;
@@ -100,15 +82,13 @@ h2{font-size:clamp(1.6rem,5.6vw,2.2rem)}
 p{margin:0 0 12px;font-size:1.06rem;line-height:1.6}
 .lead{font-size:1.14rem;color:var(--ink-soft)}
 .on-sky h1,.on-sky .lead{text-shadow:0 2px 0 rgba(255,255,255,.7)}
-
-/* ---------- Kartu & tombol ---------- */
 .card{
   position:relative;background:var(--paper);border-radius:30px;padding:26px 22px 24px;
   box-shadow:0 26px 44px -24px rgba(29,77,59,.6),0 0 0 4px rgba(255,255,255,.65);
 }
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 30px;
-  border:0;border-radius:999px;cursor:pointer;text-decoration:none;
+  border:0;border-radius:999px;cursor:pointer;
   font-family:var(--font-display);font-weight:800;font-size:1.28rem;color:#3b1d05;
   background:linear-gradient(180deg,#ffd458,#ffb52e);
   box-shadow:0 6px 0 var(--orange-d),0 16px 26px -10px rgba(185,91,23,.65);
@@ -116,39 +96,13 @@ p{margin:0 0 12px;font-size:1.06rem;line-height:1.6}
 }
 .btn:hover{filter:brightness(1.05)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--orange-d),0 8px 14px -8px rgba(185,91,23,.65)}
-.btn[disabled],.btn.off{filter:grayscale(.55) brightness(.95);cursor:not-allowed}
+.btn[disabled]{filter:grayscale(.5) brightness(.95);cursor:wait}
 .btn.block{width:100%}
 .btn .arrow{display:inline-block;animation:nudge 1.3s ease-in-out infinite}
 .btn.ghost{background:#fff;color:var(--forest);box-shadow:0 5px 0 #cfe3d4,0 12px 20px -12px rgba(29,77,59,.5);border:3px solid #cfe3d4;font-size:1.05rem;min-height:50px}
-.btn.wa{background:linear-gradient(180deg,#5fd08a,#2fa862);color:#fff;box-shadow:0 6px 0 #1d7a45,0 16px 26px -10px rgba(29,122,69,.6)}
 .link{background:none;border:0;padding:6px;cursor:pointer;color:var(--ink-soft);font-weight:700;font-size:.92rem;text-decoration:underline}
 @keyframes nudge{50%{transform:translateX(5px)}}
 .actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
-
-/* ---------- Form & Input Umum ---------- */
-.field{margin-bottom:14px}
-.field label,.lbl{display:block;margin-bottom:6px;font-family:var(--font-display);font-weight:700;font-size:1.02rem;color:var(--forest)}
-.field input,.field select,textarea{
-  width:100%;padding:13px 16px;font-size:1.12rem;font-weight:800;background:#fff;
-  border:3px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s;
-}
-textarea{font-size:.98rem;font-weight:700;line-height:1.5;resize:vertical;min-height:210px}
-.field input::placeholder{color:#c3b494;font-weight:600}
-.field input:focus,.field select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 5px rgba(242,128,46,.2)}
-.field input.code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
-.field input.bad,.field select.bad{border-color:var(--coral)}
-.field label .opt{font-weight:600;color:var(--ink-soft);font-size:.86rem}
-.hint{margin:6px 2px 0;font-size:.86rem;line-height:1.4;color:var(--ink-soft);font-weight:600}
-.msg{min-height:1.4em;margin:12px 0 0;text-align:center;font-weight:800;color:#c4382d;font-size:.98rem}
-.shake{animation:shake .45s}
-@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.notice{margin:12px 0 0;padding:10px 14px;border-radius:16px;background:#eaf4ff;border:2px dashed #9cc4e8;font-size:.86rem;line-height:1.45;color:#2d4f6e}
-.notice.warn{background:#fff1cf;border-color:#e8b96a;color:#7a4a1d}
-.check{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff1cf;font-size:.92rem;line-height:1.45;border:3px solid transparent;margin-top:14px;text-align:left}
-.check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--orange)}
-.check.bad{border-color:var(--coral)}
-
-/* ---------- Tahap 01: Amplop & Surat ---------- */
 .env-wrap{position:relative;margin:6px auto 4px;width:min(88vw,380px)}
 .envelope{display:block;width:100%;height:auto;overflow:visible;animation:float 3.6s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(29,77,59,.25))}
 .envelope *{transform-box:fill-box}
@@ -165,8 +119,8 @@ textarea{font-size:.98rem;font-weight:700;line-height:1.5;resize:vertical;min-he
 @keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
 @keyframes sealPulse{50%{transform:scale(1.12)}}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
-
-.letter{transform:rotate(-1deg);padding-top:34px;background:radial-gradient(circle at 10% 8%,rgba(255,194,61,.12),transparent 40%),var(--paper)}
+.letter{transform:rotate(-1deg);padding-top:34px;background:
+  radial-gradient(circle at 10% 8%,rgba(255,194,61,.12),transparent 40%),var(--paper)}
 .tape{position:absolute;top:-12px;width:78px;height:24px;background:rgba(255,194,61,.8);box-shadow:0 2px 4px rgba(0,0,0,.12)}
 .tape.l{left:22px;transform:rotate(-7deg)}
 .tape.r{right:22px;transform:rotate(6deg)}
@@ -179,8 +133,6 @@ textarea{font-size:.98rem;font-weight:700;line-height:1.5;resize:vertical;min-he
 .sign svg{width:30px;height:30px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
-
-/* ---------- Tahap 01: Petualangan & Adegan ---------- */
 .title-block{margin:0 0 14px;text-align:center}
 .title-block h1{margin:0}
 .t1{display:block;font-size:.62em;color:var(--forest-2);letter-spacing:.02em}
@@ -208,98 +160,63 @@ textarea{font-size:.98rem;font-weight:700;line-height:1.5;resize:vertical;min-he
 .skills strong{display:block;font-family:var(--font-display);font-size:1.05rem;color:var(--forest)}
 .skills span.d{display:block;font-size:.86rem;line-height:1.35;color:var(--ink-soft)}
 .friends-note{margin-top:16px;text-align:center}
-
-/* ---------- Avatar & Kartu Peserta ---------- */
 .ticket-pv{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:12px;border-radius:22px;background:linear-gradient(135deg,#fff1cf,#ffe3b0);border:3px dashed #e8b96a}
 .pv-avatar{flex:none;width:76px;height:76px;border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);overflow:hidden;display:grid;place-items:center;font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:#d8b777}
-.pv-avatar svg,.av-img svg,.tm-av svg,.pass-av svg,.solo-av svg{width:100%;height:100%;display:block}
+.pv-avatar svg{width:100%;height:100%;display:block}
 .pv-tag{font-family:var(--font-display);font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--orange-d)}
 .pv-name{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--forest);line-height:1.1;overflow-wrap:anywhere}
+.field{margin-bottom:14px}
+.field label{display:block;margin-bottom:6px;font-family:var(--font-display);font-weight:700;font-size:1.02rem;color:var(--forest)}
+.field input{
+  width:100%;padding:13px 16px;font-size:1.15rem;font-weight:800;background:#fff;
+  border:3px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s;
+}
+.field input::placeholder{color:#c3b494;font-weight:600}
+.field input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 5px rgba(242,128,46,.2)}
+.field input.code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
+.field input.bad{border-color:var(--coral)}
+.hint{margin:6px 2px 0;font-size:.86rem;line-height:1.4;color:var(--ink-soft);font-weight:600}
 .avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;margin-top:6px}
 .av{position:relative;display:grid;justify-items:center;gap:4px;padding:6px 2px 4px;background:none;border:0;border-radius:18px;cursor:pointer}
 .av-img{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--bg);border:4px solid #fff;box-shadow:0 8px 14px -10px rgba(0,0,0,.6);transition:transform .25s var(--ease),border-color .2s,box-shadow .2s}
+.av-img svg{width:100%;height:100%;display:block}
 .av-name{font-size:.82rem;font-weight:800;color:var(--ink-soft);font-family:var(--font-display)}
 .av-check{position:absolute;top:2px;right:calc(50% - 44px);width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;border:3px solid #fff;transform:scale(0);transition:transform .25s var(--ease)}
 .av:hover .av-img{transform:translateY(-3px)}
 .av[aria-checked="true"] .av-img{border-color:var(--orange);transform:scale(1.08);box-shadow:0 0 0 5px rgba(242,128,46,.25)}
 .av[aria-checked="true"] .av-check{transform:scale(1)}
 .av[aria-checked="true"] .av-name{color:var(--orange-d)}
+.msg{min-height:1.4em;margin:12px 0 0;text-align:center;font-weight:800;color:#c4382d;font-size:.98rem}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .privacy{margin-top:12px;text-align:center;font-size:.84rem;color:var(--ink-soft)}
-
 .pass{position:relative;display:flex;gap:16px;align-items:center;padding:18px;border-radius:26px;background:linear-gradient(135deg,#fff6e1,#ffe9bf);border:3px solid #fff;box-shadow:0 18px 30px -18px rgba(185,91,23,.7);margin:14px 0 6px;overflow:hidden}
 .pass::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--orange) 0 14px,var(--sun) 14px 28px)}
 .pass-av{flex:none;width:96px;height:96px;margin-top:6px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 8px 16px -10px rgba(0,0,0,.6);background:#fff}
-.solo-av{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 8px 16px -10px rgba(0,0,0,.6);background:#fff}
+.pass-av svg{width:100%;height:100%;display:block}
 .pass-info{min-width:0}
 .pass-info .k{font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--orange-d)}
 .pass-info .nm{font-family:var(--font-display);font-size:1.7rem;font-weight:800;line-height:1.05;color:var(--forest);overflow-wrap:anywhere}
-.pass-info .cd,.codebox{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:10px;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;font-size:.95rem;color:var(--forest-2);border:2px dashed #e8b96a}
+.pass-info .cd{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:10px;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;font-size:.95rem;color:var(--forest-2);border:2px dashed #e8b96a}
 .pass.stamped{padding-bottom:40px}
 .stamp{position:absolute;right:12px;bottom:8px;transform:rotate(-12deg);padding:3px 10px;border:3px solid var(--coral);border-radius:10px;color:var(--coral);font-family:var(--font-display);font-weight:800;letter-spacing:.12em;font-size:.82rem;opacity:.9;animation:stampIn .5s .5s var(--ease) both}
 @keyframes stampIn{from{opacity:0;transform:rotate(-12deg) scale(2.2)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}
-
-/* ---------- Kompas & Lencana Tahap 01 ---------- */
 .compass{width:min(56vw,210px);margin:0 auto 6px;display:block;filter:drop-shadow(0 14px 16px rgba(29,77,59,.3))}
 .compass .needle{transform-box:fill-box;transform-origin:50% 50%;animation:swing 4.5s ease-in-out infinite}
 @keyframes swing{0%{transform:rotate(-40deg)}20%{transform:rotate(25deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%,100%{transform:rotate(0)}}
 .closing-text{font-family:var(--font-display);font-weight:800;color:var(--forest);font-size:clamp(1.7rem,6.6vw,2.3rem);line-height:1.12;margin-bottom:10px}
 .badge{width:min(48vw,170px);margin:0 auto 4px;display:block;animation:badgeIn .9s var(--ease) both;filter:drop-shadow(0 14px 14px rgba(185,91,23,.4))}
 @keyframes badgeIn{0%{opacity:0;transform:translateY(-60px) scale(.5) rotate(-12deg)}60%{transform:translateY(6px) scale(1.05) rotate(3deg)}100%{opacity:1;transform:none}}
-
-/* ---------- Tahap 02: Minat & Pratinjau ---------- */
-.chipset{display:flex;flex-wrap:wrap;gap:8px;padding:4px;border-radius:18px;border:3px solid transparent}
-.chipset.bad{border-color:var(--coral)}
-.pick{position:relative}
-.field .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
-.pick span{display:block;padding:8px 14px;border-radius:999px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:.92rem;color:var(--ink-soft);transition:all .15s}
-.pick input:checked+span{background:#ffe2b8;border-color:var(--orange);color:var(--orange-d)}
-.pick input:focus-visible+span{outline:4px solid rgba(242,128,46,.55);outline-offset:2px}
-details.pv{margin-top:10px;text-align:left}
-details.pv summary{cursor:pointer;font-weight:800;color:var(--forest);font-size:.92rem}
-details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;padding:12px;border-radius:14px;background:#fff;border:2px solid var(--line);font:600 .85rem/1.5 var(--font-body)}
-
-/* ---------- Tahap 03: Tim & Undangan ---------- */
-.team{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin:14px 0 6px}
-.tm{display:grid;justify-items:center;gap:4px;width:25%;min-width:0}
-.tm b{font-family:var(--font-display);font-size:.82rem;color:var(--forest);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tm-av{width:clamp(56px,16vw,76px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:4px solid #fff;box-shadow:0 8px 14px -10px rgba(0,0,0,.6);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:#fff}
-.tm.me .tm-av{border-color:var(--orange)}
-.tm-av.c0{background:var(--teal)}.tm-av.c1{background:var(--berry)}.tm-av.c2{background:var(--coral)}
-.tm.empty .tm-av{background:rgba(255,255,255,.6);border:3px dashed #d8b777;color:#d8b777;box-shadow:none}
-.tm.empty b{color:#b9a47c}
-.story p{margin-bottom:10px}
-.story p:last-child{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--orange-d)}
-.invlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.invlist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:#fff;border:3px solid var(--line)}
-.ini{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--berry);color:#fff;font-family:var(--font-display);font-weight:800}
-.who{flex:1;min-width:0;display:grid}
-.who b{font-family:var(--font-display);color:var(--forest);overflow-wrap:anywhere}
-.who small{color:var(--ink-soft);font-size:.8rem}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 4px}
-.chip{padding:6px 14px;border-radius:999px;background:#e3f4e0;color:var(--forest);font-weight:800;font-size:.88rem;white-space:nowrap}
+.chip{padding:6px 14px;border-radius:999px;background:#e3f4e0;color:var(--forest);font-weight:800;font-size:.9rem}
 .chip.alt{background:#fff1cf;color:var(--orange-d)}
-.chip.st-dibuat{background:#ece6d6;color:var(--ink-soft)}
-.chip.st-dibagikan{background:#fff1cf;color:var(--orange-d)}
-.chip.st-dibuka,.chip.st-mendaftar{background:#dbeefa;color:#25597d}
-.stat{display:grid;justify-items:center;padding:8px 14px;border-radius:18px;background:#fff1cf;min-width:92px}
-.stat b{font-family:var(--font-display);font-size:1.6rem;line-height:1;color:var(--forest)}
-.stat span{font-size:.78rem;color:var(--ink-soft)}
-.info{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;text-align:left}
-.info li{padding:8px 12px;border-radius:14px;background:#fff1cf}
-
-/* ---------- Konfeti ---------- */
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .confetti span{position:absolute;top:-24px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(var(--r))}}
-
-/* ---------- Responsif ---------- */
 @media (min-width:680px){
   .card{padding:34px 38px 30px}
   .skills{grid-template-columns:repeat(4,1fr)}
   .stage{padding-left:24px;padding-right:24px}
-}
-@media (max-width:440px){
-  .stage-tabs{order:3;width:100%;justify-content:center}
 }
 @media (max-width:360px){
   .btn{font-size:1.12rem;padding:12px 20px}
@@ -310,6 +227,82 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+:root{--forest:#1d4d3b;--forest-2:#2c6e53;--leaf:#5fb36a;--teal:#2a9d8f;--sun:#ffc23d;--orange:#f2802e;--orange-d:#b95b17;--coral:#ee5b4f;--sky:#8fd3e8;--berry:#8e6bd1;--cream:#fff6e1;--paper:#fffaf0;--line:#ead9b3;--ink:#2a2118;--ink-soft:#6a5b49;
+--font-display:'Baloo 2','Trebuchet MS','Segoe UI Rounded',system-ui,sans-serif;--font-body:'Nunito','Trebuchet MS',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font-body);font-weight:600;color:var(--ink);background:linear-gradient(180deg,#8fd3e8 0%,#c9ecf4 42%,#fff1cf 80%) fixed;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+.sun{position:absolute;top:7%;right:9%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff7c9 0 34%,#ffd35c 36% 100%);box-shadow:0 0 0 14px rgba(255,211,92,.28),0 0 0 34px rgba(255,211,92,.14),0 0 90px 36px rgba(255,200,80,.45);animation:sunPulse 6s ease-in-out infinite}
+.stage{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 7px;border-radius:999px;background:rgba(255,250,240,.9);box-shadow:0 6px 14px -8px rgba(29,77,59,.6);font-family:var(--font-display);font-weight:800;font-size:.9rem;letter-spacing:.06em;color:var(--forest)}
+.eyebrow{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:var(--forest);color:#fff6e1;font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.14em}
+.on-sky h1{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.card{position:relative;background:var(--paper);border-radius:30px;padding:26px 22px 24px;box-shadow:0 26px 44px -24px rgba(29,77,59,.6),0 0 0 4px rgba(255,255,255,.65)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 30px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:1.28rem;color:#3b1d05;background:linear-gradient(180deg,#ffd458,#ffb52e);box-shadow:0 6px 0 var(--orange-d),0 16px 26px -10px rgba(185,91,23,.65);transition:transform .15s var(--ease),box-shadow .15s var(--ease),filter .2s}
+.btn[disabled],.btn.off{filter:grayscale(.6) brightness(.95);cursor:not-allowed}
+.btn.wa{background:linear-gradient(180deg,#5fd08a,#2fa862);color:#fff;box-shadow:0 6px 0 #1d7a45,0 16px 26px -10px rgba(29,122,69,.6)}
+.field label,.lbl{display:block;margin-bottom:6px;font-family:var(--font-display);font-weight:700;font-size:1.02rem;color:var(--forest)}
+.field input,textarea{width:100%;padding:13px 16px;font-size:1.1rem;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s}
+textarea{font-size:.98rem;line-height:1.5;resize:vertical;min-height:210px}
+.field input:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 5px rgba(242,128,46,.2)}
+.hint{margin:6px 2px 0;font-size:.86rem;line-height:1.4;color:var(--ink-soft)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff1cf;font-size:.92rem;line-height:1.45}
+.check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--orange)}
+.notice{margin:12px 0 0;padding:10px 14px;border-radius:16px;background:#eaf4ff;border:2px dashed #9cc4e8;font-size:.86rem;line-height:1.45;color:#2d4f6e}
+.notice.warn{background:#fff1cf;border-color:#e8b96a;color:#7a4a1d}
+.av-img{width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--bg);border:4px solid #fff;box-shadow:0 8px 14px -10px rgba(0,0,0,.6);transition:transform .25s var(--ease),border-color .2s}
+.av-img svg,.tm-av svg,.pass-av svg{width:100%;height:100%;display:block}
+.av[aria-checked="true"] .av-name::after{content:" ✓"}
+.team{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin:14px 0 6px}
+.tm{display:grid;justify-items:center;gap:4px;width:25%;min-width:0}
+.tm b{font-family:var(--font-display);font-size:.82rem;color:var(--forest);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-av{width:clamp(56px,16vw,76px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:4px solid #fff;box-shadow:0 8px 14px -10px rgba(0,0,0,.6);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:#fff}
+.tm.me .tm-av{border-color:var(--orange)}
+.tm-av.c0{background:var(--teal)}
+.tm-av.c1{background:var(--berry)}
+.tm-av.c2{background:var(--coral)}
+.tm.empty .tm-av{background:rgba(255,255,255,.6);border:3px dashed #d8b777;color:#d8b777;box-shadow:none}
+.tm.empty b{color:#b9a47c}
+.story p{margin-bottom:10px}
+.story p:last-child{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--orange-d)}
+.invlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.invlist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:#fff;border:3px solid var(--line)}
+.ini{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--berry);color:#fff;font-family:var(--font-display);font-weight:800}
+.who{flex:1;min-width:0;display:grid}
+.who b{font-family:var(--font-display);color:var(--forest);overflow-wrap:anywhere}
+.who small{color:var(--ink-soft);font-size:.8rem}
+.chip{padding:5px 12px;border-radius:999px;background:#e3f4e0;color:var(--forest);font-weight:800;font-size:.84rem;white-space:nowrap}
+.chip.st-dibuat{background:#ece6d6;color:var(--ink-soft)}
+.chip.st-dibagikan{background:#fff1cf;color:var(--orange-d)}
+.chip.st-dibuka,.chip.st-mendaftar{background:#dbeefa;color:#25597d}
+.stat{display:grid;justify-items:center;padding:8px 14px;border-radius:18px;background:#fff1cf;min-width:92px}
+.stat b{font-family:var(--font-display);font-size:1.6rem;line-height:1;color:var(--forest)}
+.stat span{font-size:.78rem;color:var(--ink-soft)}
+.codebox{display:inline-block;padding:3px 10px;border-radius:10px;background:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.14em;color:var(--forest-2);border:2px dashed #e8b96a}
+.pass-av{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 8px 16px -10px rgba(0,0,0,.6);background:#fff}
+.info{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;text-align:left}
+.info li{padding:8px 12px;border-radius:14px;background:#fff1cf}
+.field select{width:100%;padding:13px 16px;font-size:1.1rem;font-weight:800;background:#fff;border:3px solid var(--line);border-radius:18px}
+.field select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 5px rgba(242,128,46,.2)}
+.field select.bad{border-color:var(--coral)}
+.field label .opt{font-weight:600;color:var(--ink-soft);font-size:.86rem}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;padding:4px;border-radius:18px;border:3px solid transparent}
+.chipset.bad,.check.bad{border-color:var(--coral)}
+.check{border:3px solid transparent;margin-top:14px;text-align:left}
+.pick{position:relative}
+.field .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.pick span{display:block;padding:8px 14px;border-radius:999px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:.92rem;color:var(--ink-soft);transition:all .15s}
+.pick input:checked+span{background:#ffe2b8;border-color:var(--orange);color:var(--orange-d)}
+.pick input:focus-visible+span{outline:4px solid rgba(242,128,46,.55);outline-offset:2px}
+details.pv{margin-top:10px;text-align:left}
+details.pv summary{cursor:pointer;font-weight:800;color:var(--forest);font-size:.92rem}
+details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;padding:12px;border-radius:14px;background:#fff;border:2px solid var(--line);font:600 .85rem/1.5 var(--font-body)}
+@media (min-width:680px){.card{padding:34px 38px 30px}.stage{padding-left:24px;padding-right:24px}}
+@media (max-width:360px){.btn{font-size:1.12rem;padding:12px 20px}.av-img{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Penyesuaian setelah digabung */
+.pass .pass-av{flex:none;width:96px;height:96px;margin:6px 0 0}
+.av[aria-checked="true"] .av-name::after{content:none}
+
 </style>
 </head>
 <body>
@@ -344,22 +337,14 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
 <div class="stage">
   <header class="topbar">
     <div class="brand"><svg aria-hidden="true"><use href="#ic-compass"/></svg><span>DAMPING MISSION</span></div>
-    <nav class="stage-tabs" id="stageTabs" aria-label="Tahap Petualangan">
-      <button type="button" class="stab active" data-tab="1">01 · Perkenalan</button>
-      <button type="button" class="stab" data-tab="2" disabled>02 · Data Diri</button>
-      <button type="button" class="stab" data-tab="3" disabled>03 · Ajak Teman</button>
-    </nav>
-    <div class="dots" id="dots" role="img" aria-label="Langkah 1 dari 4"><i></i><i></i><i></i><i></i></div>
+    <div class="dots" id="dots" role="img" aria-label="Tahap 1 dari 3"><i></i><i></i><i></i></div>
   </header>
 
   <main class="screens">
     <noscript><div class="card">Halaman ini membutuhkan JavaScript agar petualangannya bisa berjalan. Yuk aktifkan dulu di browsermu.</div></noscript>
 
-    <!-- ==========================================================
-         TAHAP 01: PERKENALAN & PENDAFTARAN AWAL
-         ========================================================== -->
-    <!-- 1A. Amplop -->
-    <section class="screen" id="s-envelope" hidden>
+    <!-- ========== A. AMPLOP ========== -->
+    <section class="screen" id="s1-envelope" hidden>
       <div class="panel center on-sky">
         <span class="eyebrow">PESAN RAHASIA</span>
         <h1 tabindex="-1" data-focus>Ada surat<br>untukmu!</h1>
@@ -369,7 +354,7 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
           <span class="sparkle" style="right:4%;top:0;animation-delay:.6s;font-size:28px">✦</span>
           <span class="sparkle" style="left:90%;top:58%;animation-delay:1.2s;font-size:16px">✦</span>
           <span class="sparkle" style="left:-2%;top:62%;animation-delay:1.7s;font-size:18px">✦</span>
-          <svg class="envelope" id="envelope" viewBox="0 -50 300 275" role="img" aria-label="Amplop undangan petualangan">
+          <svg class="envelope" id="x1-envelope" viewBox="0 -50 300 275" role="img" aria-label="Amplop undangan petualangan">
             <ellipse cx="150" cy="218" rx="112" ry="9" fill="#1d4d3b" opacity=".18"/>
             <rect x="20" y="60" width="260" height="150" rx="8" fill="#cf9a52"/>
             <path class="flap-open" d="M20 62 L150 -30 L280 62 Z" fill="#b9843d"/>
@@ -393,12 +378,12 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
             </g>
           </svg>
         </div>
-        <div class="actions"><button class="btn" id="btnOpen" type="button">Buka Undangan</button></div>
+        <div class="actions"><button class="btn" id="x1-btnOpen" type="button">Buka Undangan</button></div>
       </div>
     </section>
 
-    <!-- 1B. Surat -->
-    <section class="screen" id="s-letter" hidden>
+    <!-- ========== B. SURAT ========== -->
+    <section class="screen" id="s1-letter" hidden>
       <div class="panel">
         <article class="card letter" aria-live="polite">
           <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
@@ -410,21 +395,21 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
           <p class="beat" hidden>Surat ini dikirim khusus untukmu, sebab di cerita ini <b>kamulah tokoh utamanya</b>. Jadi… kamu mau ikut?</p>
           <div class="sign beat" hidden><svg aria-hidden="true"><use href="#ic-compass"/></svg><span>Tim Damping Mission</span></div>
           <div class="actions">
-            <button class="btn" id="btnNext" type="button">Lanjut <span class="arrow" aria-hidden="true">›</span></button>
-            <button class="btn" id="btnYes" type="button" hidden>Aku Mau Ikut!</button>
+            <button class="btn" id="x1-btnNext" type="button">Lanjut <span class="arrow" aria-hidden="true">›</span></button>
+            <button class="btn" id="x1-btnYes" type="button" hidden>Aku Mau Ikut!</button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 1C. Mengenal Petualangan -->
-    <section class="screen" id="s-adventure" hidden>
+    <!-- ========== C. MENGENAL PETUALANGAN ========== -->
+    <section class="screen" id="s1-adventure" hidden>
       <div class="panel wide">
         <div class="title-block on-sky">
           <span class="eyebrow">PETUALANGANMU</span>
           <h1 tabindex="-1" data-focus><span class="t1">Misi Piknik Bersama:</span><span class="t2">Petualangan Pecahan</span></h1>
         </div>
-        <div class="scene" id="scene" role="img" aria-label="Ilustrasi tiga anak duduk di atas tikar piknik dengan keranjang bekal, di bawah pohon dan langit cerah"></div>
+        <div class="scene" id="x1-scene" role="img" aria-label="Ilustrasi tiga anak duduk di atas tikar piknik dengan keranjang bekal, di bawah pohon dan langit cerah"></div>
         <ul class="skills">
           <li><span class="em" aria-hidden="true">👀</span><strong>Mengamati</strong><span class="d">Pasang mata jeli, petualang selalu waspada.</span></li>
           <li><span class="em" aria-hidden="true">✋</span><strong>Mencoba</strong><span class="d">Berani mencoba langsung dengan tanganmu.</span></li>
@@ -434,73 +419,73 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
         <div class="card friends-note" style="margin-top:14px;padding:16px 18px">
           <p style="margin:0">Kamu tidak sendirian. Kamu akan menjalani misi ini <b>bersama teman-temanmu</b>: saling bantu, saling cerita, dan saling menyemangati.</p>
         </div>
-        <div class="actions"><button class="btn" id="btnToJoin" type="button">Aku Mau Bergabung <span class="arrow" aria-hidden="true">›</span></button></div>
+        <div class="actions"><button class="btn" id="x1-btnToJoin" type="button">Aku Mau Bergabung <span class="arrow" aria-hidden="true">›</span></button></div>
       </div>
     </section>
 
-    <!-- 1D. Bergabung -->
-    <section class="screen" id="s-join" hidden>
+    <!-- ========== D. BERGABUNG ========== -->
+    <section class="screen" id="s1-join" hidden>
       <div class="panel">
-        <form class="card" id="joinForm" novalidate autocomplete="off">
+        <form class="card" id="x1-joinForm" novalidate autocomplete="off">
           <span class="eyebrow">KARTU PETUALANG</span>
           <h2 tabindex="-1" data-focus>Daftarkan dirimu!</h2>
           <p class="lead" style="margin-bottom:14px">Satu langkah lagi sebelum kamu resmi jadi peserta.</p>
 
           <div class="ticket-pv" aria-live="polite">
-            <div class="pv-avatar" id="pvAvatar" aria-hidden="true">?</div>
+            <div class="pv-avatar" id="x1-pvAvatar" aria-hidden="true">?</div>
             <div>
               <div class="pv-tag">CALON PESERTA</div>
-              <div class="pv-name" id="pvName">Siapa namamu?</div>
+              <div class="pv-name" id="x1-pvName">Siapa namamu?</div>
             </div>
           </div>
 
           <div class="field">
-            <label for="nick">Nama panggilanmu</label>
-            <input id="nick" name="nick" type="text" maxlength="16" placeholder="contoh: Rara" autocapitalize="words" autocomplete="off" spellcheck="false" enterkeyhint="next">
+            <label for="x1-nick">Nama panggilanmu</label>
+            <input id="x1-nick" name="nick" type="text" maxlength="16" placeholder="contoh: Rara" autocapitalize="words" autocomplete="off" spellcheck="false" enterkeyhint="next">
           </div>
           <div class="field">
-            <label for="code">Kode peserta</label>
-            <input id="code" name="code" class="code" type="text" maxlength="12" placeholder="KODE-ANDA" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done">
+            <label for="x1-code">Kode peserta</label>
+            <input id="x1-code" name="code" class="code" type="text" maxlength="12" placeholder="KODE-ANDA" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done">
             <p class="hint">Kodenya ada di kartu atau kertas dari pendampingmu.</p>
           </div>
           <div class="field">
-            <label id="avLabel">Pilih avatar yang mewakilimu</label>
-            <div class="avatar-grid" id="avatarGrid" role="radiogroup" aria-labelledby="avLabel"></div>
+            <label id="x1-avLabel">Pilih avatar yang mewakilimu</label>
+            <div class="avatar-grid" id="x1-avatarGrid" role="radiogroup" aria-labelledby="x1-avLabel"></div>
           </div>
 
-          <p class="msg" id="joinMsg" role="alert"></p>
+          <p class="msg" id="x1-joinMsg" role="alert"></p>
           <div class="actions" style="margin-top:8px">
-            <button class="btn block" id="btnJoin" type="submit">Bergabung!</button>
-            <button class="btn ghost" id="btnBackAdv" type="button">‹ Kembali</button>
+            <button class="btn block" id="x1-btnJoin" type="submit">Bergabung!</button>
+            <button class="btn ghost" id="x1-btnBackAdv" type="button">‹ Kembali</button>
           </div>
           <p class="privacy">Cukup nama panggilan saja ya. Jangan tulis nama lengkap, alamat, atau nomor HP.</p>
         </form>
       </div>
     </section>
 
-    <!-- 1E. Konfirmasi Bergabung -->
-    <section class="screen" id="s-joined" hidden>
+    <!-- ========== E. KONFIRMASI BERGABUNG ========== -->
+    <section class="screen" id="s1-joined" hidden>
       <div class="panel center">
         <div class="card">
           <span class="eyebrow">TERDAFTAR</span>
-          <h2 tabindex="-1" data-focus id="jTitle">Kamu resmi bergabung!</h2>
+          <h2 tabindex="-1" data-focus id="x1-jTitle">Kamu resmi bergabung!</h2>
           <p class="lead" style="margin-bottom:0">Selamat datang di tim petualang. Ini kartu pesertamu.</p>
           <div class="pass stamped" style="text-align:left">
-            <div class="pass-av" id="jAvatar"></div>
+            <div class="pass-av" id="x1-jAvatar"></div>
             <div class="pass-info">
               <div class="k">PESERTA PETUALANGAN</div>
-              <div class="nm" id="jName"></div>
-              <span class="cd" id="jCode"></span>
+              <div class="nm" id="x1-jName"></div>
+              <span class="cd" id="x1-jCode"></span>
             </div>
             <span class="stamp" aria-hidden="true">RESMI ✓</span>
           </div>
-          <div class="actions"><button class="btn" id="btnToClosing" type="button">Lanjut <span class="arrow" aria-hidden="true">›</span></button></div>
+          <div class="actions"><button class="btn" id="x1-btnToClosing" type="button">Lanjut <span class="arrow" aria-hidden="true">›</span></button></div>
         </div>
       </div>
     </section>
 
-    <!-- 1F. Penutup Tahap 01 -->
-    <section class="screen" id="s-closing" hidden>
+    <!-- ========== F. PENUTUP ========== -->
+    <section class="screen" id="s1-closing" hidden>
       <div class="panel center on-sky">
         <svg class="compass" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="92" fill="#ffc23d" stroke="#b95b17" stroke-width="6"/>
@@ -513,13 +498,13 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
         <div class="card">
           <h2 class="closing-text" tabindex="-1" data-focus>Petualanganmu akan segera dimulai!</h2>
           <p class="lead" style="margin-bottom:0">Siapkan rasa penasaranmu. Akan ada misi yang harus kita selesaikan bersama.</p>
-          <div class="actions"><button class="btn" id="btnReady" type="button">Aku Siap!</button></div>
+          <div class="actions"><button class="btn" id="x1-btnReady" type="button">Aku Siap!</button></div>
         </div>
       </div>
     </section>
 
-    <!-- 1G. Tahap 01 Selesai -->
-    <section class="screen" id="s-done" hidden>
+    <!-- ========== G. TAHAP 01 SELESAI ========== -->
+    <section class="screen" id="s1-done" hidden>
       <div class="panel center">
         <svg class="badge" viewBox="0 0 160 180" aria-hidden="true">
           <path d="M80 6 L148 28 V88 Q148 138 80 172 Q12 138 12 88 V28Z" fill="#ffc23d" stroke="#b95b17" stroke-width="5" stroke-linejoin="round"/>
@@ -529,290 +514,218 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
           <text x="80" y="138" text-anchor="middle" font-family="Baloo 2, Trebuchet MS, sans-serif" font-weight="800" font-size="17" fill="#fff6e1" letter-spacing="1.5">TAHAP 01</text>
         </svg>
         <div class="card">
-          <span class="eyebrow">TAHAP 01 SELESAI</span>
+          <span class="eyebrow">SELESAI</span>
           <h2 tabindex="-1" data-focus>Tahap Perkenalan selesai!</h2>
-          <p id="doneText">Kamu sudah tercatat sebagai peserta petualangan.</p>
+          <p id="x1-doneText">Kamu sudah tercatat sebagai peserta petualangan.</p>
+          <p class="lead" style="margin-bottom:6px">Simpan semangatmu, ya! Sekarang saatnya melengkapi data dirimu.</p>
           <div class="chips">
             <span class="chip">Tahap 01 · Perkenalan ✓</span>
-            <span class="chip alt" id="doneTime"></span>
+            <span class="chip alt" id="x1-doneTime"></span>
           </div>
           <div class="pass" style="text-align:left">
-            <div class="pass-av" id="dAvatar"></div>
+            <div class="pass-av" id="x1-dAvatar"></div>
             <div class="pass-info">
               <div class="k">PESERTA PETUALANGAN</div>
-              <div class="nm" id="dName"></div>
-              <span class="cd" id="dCode"></span>
+              <div class="nm" id="x1-dName"></div>
+              <span class="cd" id="x1-dCode"></span>
             </div>
           </div>
-          <div class="actions">
-            <button class="btn" id="btnToStage02" type="button">Lanjut: Isi Data Diri <span class="arrow" aria-hidden="true">›</span></button>
-            <button class="link" id="btnReset" type="button">Bukan kamu? Mulai ulang dari awal</button>
-          </div>
+          <div class="actions"><button class="btn" id="x1-btnToStage2" type="button">Lanjut: Data Diri <span class="arrow" aria-hidden="true">›</span></button><button class="link" id="x1-btnReset" type="button">Bukan kamu? Mulai ulang</button></div>
         </div>
       </div>
     </section>
+  
+    <!-- ################ TAHAP 02 · DATA DIRI ################ -->
 
-    <!-- ==========================================================
-         TAHAP 02: DATA DIRI PETUALANG
-         ========================================================== -->
-    <!-- 2A. Perkenalan Data Diri -->
-    <section class="screen" id="s-p2-intro" hidden>
-      <div class="panel center">
-        <div class="card">
-          <span class="eyebrow">TAHAP 02 · DATA DIRI</span>
-          <h2 tabindex="-1" data-focus>Kenalan lebih dekat, yuk!</h2>
-          <div class="solo-av" id="iAvatar" aria-hidden="true"></div>
-          <p style="margin-bottom:2px"><b id="iName" style="font-family:var(--font-display);font-size:1.5rem;color:var(--forest)"></b></p>
-          <p><span class="codebox" id="iCode"></span></p>
-          <p>Supaya petualangan ini pas untukmu, kami perlu tahu sedikit tentangmu. Bagian ini diisi bersama orang tua atau wali.</p>
-          <div class="actions"><button class="btn" id="btnP2Start" type="button">Isi Data Diri</button></div>
+    <!-- Cadangan: data Tahap 1 belum terbaca -->
+    <section class="screen" id="s2-who" hidden><div class="panel">
+      <form class="card" id="x2-whoForm" novalidate autocomplete="off">
+        <span class="eyebrow">LANJUT DARI TAHAP 1</span>
+        <h2 tabindex="-1" data-focus>Siapa kamu, petualang?</h2>
+        <p class="lead">Data pendaftaranmu belum terbaca di perangkat ini. Isi lagi seperti di Tahap 1, ya.</p>
+        <div class="field"><label for="x2-wNick">Nama panggilanmu</label><input id="x2-wNick" type="text" maxlength="16" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="x2-wCode">Kode peserta</label><input id="x2-wCode" type="text" maxlength="12" placeholder="KODE-ANDA" autocapitalize="characters" autocomplete="off" spellcheck="false"><p class="hint">Ada di kartu dari pendamping. Belum punya? Kosongkan saja; dicatat sebagai kode uji.</p></div>
+        <div class="field"><span class="lbl" id="x2-wAvL">Avatarmu</span><div class="avatar-grid" id="x2-wGrid" role="radiogroup" aria-labelledby="x2-wAvL"></div></div>
+        <p class="msg" id="x2-whoMsg" role="alert"></p>
+        <button class="btn block" id="x2-btnWho" type="button">Lanjut</button>
+      </form></div></section>
+
+    <!-- 1. Perkenalan data diri -->
+    <section class="screen" id="s2-intro" hidden><div class="panel center"><div class="card">
+      <span class="eyebrow">TAHAP 02 · DATA DIRI</span>
+      <h2 tabindex="-1" data-focus>Kenalan lebih dekat, yuk!</h2>
+      <div class="pass-av" id="x2-iAvatar" aria-hidden="true"></div>
+      <p style="margin-bottom:2px"><b id="x2-iName" style="font-family:var(--font-display);font-size:1.5rem;color:var(--forest)"></b></p>
+      <p><span class="codebox" id="x2-iCode"></span></p>
+      <p>Supaya petualangan ini pas untukmu, kami perlu tahu sedikit tentangmu. Bagian ini diisi bersama orang tua atau wali.</p>
+      <div class="actions"><button class="btn" id="x2-btnStart" type="button">Isi Data Diri</button></div>
+    </div></div></section>
+
+    <!-- 2. Form data diri -->
+    <section class="screen" id="s2-form" hidden><div class="panel">
+      <form class="card" id="x2-profileForm" novalidate autocomplete="off">
+        <span class="eyebrow">DIISI BERSAMA ORANG TUA / WALI</span>
+        <h2 tabindex="-1" data-focus>Data diri petualang</h2>
+        <div class="field"><label for="x2-fFull">Nama anak (lengkap)</label><input id="x2-fFull" type="text" maxlength="40" placeholder="contoh: Alya Putri Rahma" autocomplete="off"></div>
+        <div class="field"><label for="x2-fGrade">Kelas</label><select id="x2-fGrade"><option value="">Pilih kelas…</option><option>Kelas 4 SD</option><option>Kelas 5 SD</option><option>Kelas 6 SD</option><option>Kelas 7 SMP</option><option>Lainnya</option></select></div>
+        <div class="field"><label for="x2-fSchool">Sekolah <span class="opt">(boleh dikosongkan)</span></label><input id="x2-fSchool" type="text" maxlength="40" placeholder="contoh: SDN 1 Bogor" autocomplete="off"></div>
+        <div class="field"><label for="x2-fGname">Nama orang tua/wali</label><input id="x2-fGname" type="text" maxlength="40" placeholder="contoh: Ibu Sari" autocomplete="off"></div>
+        <div class="field"><label for="x2-fGwa">Nomor WhatsApp orang tua/wali</label><input id="x2-fGwa" type="tel" inputmode="tel" placeholder="contoh: 0812 3456 7890" autocomplete="off"><p class="hint">Nomor orang tua/wali, bukan nomor anak.</p></div>
+        <div class="field"><label id="x2-intL">Apa yang kamu suka? <span class="opt">(boleh pilih beberapa)</span></label>
+          <div class="chipset" id="x2-interests" role="group" aria-labelledby="x2-intL" tabindex="-1">
+            <label class="pick"><input type="checkbox" value="Menggambar dan membuat sesuatu"><span>🎨 Menggambar &amp; membuat</span></label>
+            <label class="pick"><input type="checkbox" value="Bermain dan bergerak"><span>🏃 Bermain &amp; bergerak</span></label>
+            <label class="pick"><input type="checkbox" value="Bereksperimen"><span>🔬 Bereksperimen</span></label>
+            <label class="pick"><input type="checkbox" value="Memecahkan teka-teki"><span>🧩 Teka-teki</span></label>
+            <label class="pick"><input type="checkbox" value="Bercerita dan berdiskusi"><span>💬 Bercerita &amp; berdiskusi</span></label>
+            <label class="pick"><input type="checkbox" value="Alam dan hewan"><span>🌿 Alam &amp; hewan</span></label>
+            <label class="pick"><input type="checkbox" value="Matematika dan angka"><span>🔢 Matematika &amp; angka</span></label>
+          </div></div>
+        <label class="check" id="x2-consentBox" tabindex="-1"><input type="checkbox" id="x2-fConsent"><span>Saya orang tua/wali dan setuju data ini dipakai penyelenggara untuk kegiatan Damping Mission ini saja, bukan untuk pemasaran.</span></label>
+        <p class="msg" id="x2-formMsg" role="alert"></p>
+        <div class="actions" style="margin-top:8px"><button class="btn block" id="x2-btnSave" type="button">Simpan &amp; Lanjut</button><button class="btn ghost" id="x2-btnFormBack" type="button">‹ Kembali</button></div>
+      </form></div></section>
+
+    <!-- 3. Kirim ke WhatsApp penyelenggara -->
+    <section class="screen" id="s2-send" hidden><div class="panel"><div class="card">
+      <span class="eyebrow">KIRIM KE PENYELENGGARA</span>
+      <h2 tabindex="-1" data-focus>Tinggal satu langkah lagi!</h2>
+      <div class="notice warn" style="margin-top:0"><b>Untuk orang tua/wali:</b> tekan tombol hijau. WhatsApp akan terbuka dengan pesan yang sudah terisi. Data baru sampai setelah Anda menekan tombol kirim di WhatsApp.</div>
+      <details class="pv" open><summary>Isi pesan</summary><pre id="x2-regPreview"></pre></details>
+      <div class="actions"><a class="btn wa block" id="x2-btnWa" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp Penyelenggara</a></div>
+      <div class="notice warn" id="x2-confirmBox" hidden>
+        <p style="font-size:.95rem;margin-bottom:10px"><b>WhatsApp sudah dibuka.</b> Sudah ditekan tombol kirim di sana?</p>
+        <div class="actions" style="margin-top:0"><button class="btn block" id="x2-btnSent" type="button" style="min-height:50px;font-size:1.1rem">Sudah terkirim</button><button class="btn ghost" id="x2-btnNotYet" type="button">Belum</button></div>
+      </div>
+      <div class="actions" style="margin-top:8px"><button class="link" id="x2-btnLater" type="button">Kirim nanti</button><button class="link" id="x2-btnEdit" type="button">‹ Ubah data</button></div>
+    </div></div></section>
+
+    <!-- 4. Selesai -->
+    <section class="screen" id="s2-done" hidden><div class="panel center"><div class="card">
+      <span class="eyebrow">SELESAI</span>
+      <h2 tabindex="-1" data-focus id="x2-dTitle"></h2>
+      <p id="x2-doneText"></p>
+      <div class="chips"><span class="chip">Tahap 02 · Data diri ✓</span><span class="chip" id="x2-dChip"></span></div>
+      <div class="actions"><button class="btn" id="x2-btnResend" type="button" hidden>Kirim data ke WhatsApp</button><button class="btn" id="x2-btnNext" type="button">Lanjut: Ajak Teman <span aria-hidden="true">›</span></button></div>
+      
+    </div></div></section>
+  
+    <!-- ################ TAHAP 03 · AJAK TEMAN ################ -->
+
+    <!-- Cadangan: data Tahap 1 belum terbaca -->
+    <section class="screen" id="s3-who" hidden><div class="panel">
+      <form class="card" id="x3-whoForm" novalidate autocomplete="off">
+        <span class="eyebrow">LANJUT DARI TAHAP 1</span>
+        <h2 tabindex="-1" data-focus>Siapa kamu, petualang?</h2>
+        <p class="lead">Data pendaftaranmu belum terbaca di perangkat ini. Isi lagi seperti di Tahap 1, ya.</p>
+        <div class="field"><label for="x3-wNick">Nama panggilanmu</label><input id="x3-wNick" type="text" maxlength="16" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="x3-wCode">Kode peserta</label><input id="x3-wCode" type="text" maxlength="12" placeholder="KODE-ANDA" autocapitalize="characters" autocomplete="off" spellcheck="false"><p class="hint">Ada di kartu dari pendamping. Belum punya? Kosongkan saja; dicatat sebagai kode uji.</p></div>
+        <div class="field"><span class="lbl" id="x3-wAvL">Avatarmu</span><div class="avatar-grid" id="x3-wGrid" role="radiogroup" aria-labelledby="x3-wAvL"></div></div>
+        <p class="msg" id="x3-whoMsg" role="alert"></p>
+        <button class="btn block" id="x3-btnWho" type="button">Lanjut</button>
+      </form></div></section>
+
+    <!-- 1. Pembuka -->
+    <section class="screen" id="s3-intro" hidden><div class="panel">
+      <div class="card">
+        <span class="eyebrow">TAHAP 03 · AJAK TEMAN</span>
+        <h2 tabindex="-1" data-focus>Petualang, kamu sudah bergabung!</h2>
+        <div class="story">
+          <p>Tapi, petualangan ini akan lebih seru kalau dilakukan bersama teman-teman.</p>
+          <p>Bayangkan, nanti kalian akan piknik bersama. Kalian perlu bekerja sama, merencanakan bekal, dan menghadapi sebuah tantangan yang tidak bisa dibereskan sendirian.</p>
+          <p>Siapa teman yang ingin kamu ajak?</p>
         </div>
-      </div>
-    </section>
-
-    <!-- 2B. Form Data Diri -->
-    <section class="screen" id="s-p2-form" hidden>
-      <div class="panel">
-        <form class="card" id="profileForm" novalidate autocomplete="off">
-          <span class="eyebrow">DIISI BERSAMA ORANG TUA / WALI</span>
-          <h2 tabindex="-1" data-focus>Data diri petualang</h2>
-          <div class="field"><label for="fFull">Nama anak (lengkap)</label><input id="fFull" type="text" maxlength="40" placeholder="contoh: Alya Putri Rahma" autocomplete="off"></div>
-          <div class="field"><label for="fGrade">Kelas</label><select id="fGrade"><option value="">Pilih kelas…</option><option>Kelas 4 SD</option><option>Kelas 5 SD</option><option>Kelas 6 SD</option><option>Kelas 7 SMP</option><option>Lainnya</option></select></div>
-          <div class="field"><label for="fSchool">Sekolah <span class="opt">(boleh dikosongkan)</span></label><input id="fSchool" type="text" maxlength="40" placeholder="contoh: SDN 1 Bogor" autocomplete="off"></div>
-          <div class="field"><label for="fGname">Nama orang tua/wali</label><input id="fGname" type="text" maxlength="40" placeholder="contoh: Ibu Sari" autocomplete="off"></div>
-          <div class="field"><label for="fGwa">Nomor WhatsApp orang tua/wali</label><input id="fGwa" type="tel" inputmode="tel" placeholder="contoh: 0812 3456 7890" autocomplete="off"><p class="hint">Nomor orang tua/wali, bukan nomor anak.</p></div>
-          <div class="field"><label id="intL">Apa yang kamu suka? <span class="opt">(boleh pilih beberapa)</span></label>
-            <div class="chipset" id="interests" role="group" aria-labelledby="intL" tabindex="-1">
-              <label class="pick"><input type="checkbox" value="Menggambar dan membuat sesuatu"><span>🎨 Menggambar &amp; membuat</span></label>
-              <label class="pick"><input type="checkbox" value="Bermain dan bergerak"><span>🏃 Bermain &amp; bergerak</span></label>
-              <label class="pick"><input type="checkbox" value="Bereksperimen"><span>🔬 Bereksperimen</span></label>
-              <label class="pick"><input type="checkbox" value="Memecahkan teka-teki"><span>🧩 Teka-teki</span></label>
-              <label class="pick"><input type="checkbox" value="Bercerita dan berdiskusi"><span>💬 Bercerita &amp; berdiskusi</span></label>
-              <label class="pick"><input type="checkbox" value="Alam dan hewan"><span>🌿 Alam &amp; hewan</span></label>
-              <label class="pick"><input type="checkbox" value="Matematika dan angka"><span>🔢 Matematika &amp; angka</span></label>
-            </div>
-          </div>
-          <label class="check" id="consentBox" tabindex="-1"><input type="checkbox" id="fConsent"><span>Saya orang tua/wali dan setuju data ini dipakai penyelenggara untuk kegiatan Damping Mission ini saja, bukan untuk pemasaran.</span></label>
-          <p class="msg" id="formMsg" role="alert"></p>
-          <div class="actions" style="margin-top:8px">
-            <button class="btn block" id="btnP2Save" type="button">Simpan &amp; Lanjut</button>
-            <button class="btn ghost" id="btnP2FormBack" type="button">‹ Kembali</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- 2C. Kirim Data Diri ke WhatsApp Penyelenggara -->
-    <section class="screen" id="s-p2-send" hidden>
-      <div class="panel">
-        <div class="card">
-          <span class="eyebrow">KIRIM KE PENYELENGGARA</span>
-          <h2 tabindex="-1" data-focus>Tinggal satu langkah lagi!</h2>
-          <div class="notice warn" style="margin-top:0"><b>Untuk orang tua/wali:</b> tekan tombol hijau. WhatsApp akan terbuka dengan pesan yang sudah terisi. Data baru sampai setelah Anda menekan tombol kirim di WhatsApp.</div>
-          <details class="pv" open><summary>Isi pesan</summary><pre id="regPreview"></pre></details>
-          <div class="actions"><a class="btn wa block" id="btnP2Wa" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp Penyelenggara</a></div>
-          <div class="notice warn" id="p2ConfirmBox" hidden>
-            <p style="font-size:.95rem;margin-bottom:10px"><b>WhatsApp sudah dibuka.</b> Sudah ditekan tombol kirim di sana?</p>
-            <div class="actions" style="margin-top:0">
-              <button class="btn block" id="btnP2Sent" type="button" style="min-height:50px;font-size:1.1rem">Sudah terkirim</button>
-              <button class="btn ghost" id="btnP2NotYet" type="button">Belum</button>
-            </div>
-          </div>
-          <div class="actions" style="margin-top:8px">
-            <button class="link" id="btnP2Later" type="button">Kirim nanti</button>
-            <button class="link" id="btnP2Edit" type="button">‹ Ubah data</button>
-          </div>
+        <div id="x3-introTeam"></div>
+        <div class="actions">
+          <button class="btn" id="x3-btnInvite" type="button">Ajak Teman</button>
+          <button class="link" id="x3-btnSkip" type="button">Lewati dulu</button>
         </div>
-      </div>
-    </section>
+      </div></div></section>
 
-    <!-- 2D. Tahap 02 Selesai -->
-    <section class="screen" id="s-p2-done" hidden>
-      <div class="panel center">
-        <div class="card">
-          <span class="eyebrow">TAHAP 02 SELESAI</span>
-          <h2 tabindex="-1" data-focus id="p2DoneTitle"></h2>
-          <p id="p2DoneText"></p>
-          <div class="chips">
-            <span class="chip">Tahap 02 · Data diri ✓</span>
-            <span class="chip" id="p2DoneChip"></span>
-          </div>
-          <div class="actions">
-            <button class="btn ghost" id="btnP2Resend" type="button" hidden>Kirim data ke WhatsApp</button>
-            <button class="btn" id="btnToStage03" type="button">Lanjut: Ajak Teman <span class="arrow" aria-hidden="true">›</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- 2. Isi data teman (orang tua / wali) -->
+    <section class="screen" id="s3-form" hidden><div class="panel">
+      <form class="card" id="x3-inviteForm" novalidate autocomplete="off">
+        <span class="eyebrow">UNTUK ORANG TUA / WALI</span>
+        <h2 tabindex="-1" data-focus>Siapa yang mau diajak?</h2>
+        <p class="lead" style="margin-bottom:6px">Bagian ini diisi oleh orang tua atau wali. Anak tidak perlu menulis nomor HP. <span id="x3-slotInfo"></span></p>
+        <div class="field"><label for="x3-fNick">Nama panggilan teman</label><input id="x3-fNick" type="text" maxlength="16" placeholder="contoh: Alya" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="x3-fPhone">Nomor WhatsApp orang tua/wali teman</label><input id="x3-fPhone" type="tel" inputmode="tel" placeholder="contoh: 0812 3456 7890" autocomplete="off"><p class="hint">Bukan nomor anak. Boleh dikosongkan; undangan tetap bisa dikirim.</p></div>
+        <label class="check" id="x3-consentRow" hidden><input type="checkbox" id="x3-fConsent"><span>Saya sudah mendapat persetujuan orang tua/wali teman ini. Nomornya hanya dipakai penyelenggara untuk kegiatan ini, tidak untuk pemasaran.</span></label>
+        <p class="msg" id="x3-formMsg" role="alert"></p>
+        <div class="actions" style="margin-top:8px"><button class="btn block" id="x3-btnMake" type="button">Buat Undangan</button><button class="btn ghost" id="x3-btnFormBack" type="button">‹ Kembali</button></div>
+      </form></div></section>
 
-    <!-- ==========================================================
-         TAHAP 03: AJAK TEMAN SATU PETUALANGAN
-         ========================================================== -->
-    <!-- 3A. Pembuka Ajak Teman -->
-    <section class="screen" id="s-p3-intro" hidden>
-      <div class="panel">
-        <div class="card">
-          <span class="eyebrow">TAHAP 03 · AJAK TEMAN</span>
-          <h2 tabindex="-1" data-focus>Petualang, kamu sudah bergabung!</h2>
-          <div class="story">
-            <p>Tapi, petualangan ini akan lebih seru kalau dilakukan bersama teman-teman.</p>
-            <p>Bayangkan, nanti kalian akan piknik bersama. Kalian perlu bekerja sama, merencanakan bekal, dan menghadapi sebuah tantangan yang tidak bisa dibereskan sendirian.</p>
-            <p>Siapa teman yang ingin kamu ajak?</p>
-          </div>
-          <div id="introTeam"></div>
-          <div class="actions">
-            <button class="btn" id="btnP3Invite" type="button">Ajak Teman</button>
-            <button class="link" id="btnP3Skip" type="button">Lewati dulu</button>
-          </div>
-        </div>
+    <!-- 3. Kirim lewat WhatsApp -->
+    <section class="screen" id="s3-send" hidden><div class="panel"><div class="card">
+      <span class="eyebrow">UNDANGAN SIAP</span>
+      <h2 tabindex="-1" data-focus>Undangan untuk <span id="x3-sName"></span></h2>
+      <p class="lead" style="margin-bottom:10px">Kode undangan: <span class="codebox" id="x3-codeShow"></span><br>Periksa pesannya. Boleh diubah, tapi tautannya harus tetap ada.</p>
+      <label class="lbl" for="x3-msgBox">Pesan WhatsApp</label>
+      <textarea id="x3-msgBox" spellcheck="true"></textarea>
+      <p class="msg" id="x3-sendMsg" role="alert"></p>
+      <div class="actions" style="margin-top:6px">
+        <a class="btn wa block" id="x3-btnWa" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
+        <button class="btn ghost block" id="x3-btnCopy" type="button">Salin pesan</button>
+        <button class="link" id="x3-btnRestore" type="button">Kembalikan pesan awal</button>
       </div>
-    </section>
+      <div class="notice warn" id="x3-confirmBox" hidden>
+        <p style="font-size:.95rem;margin-bottom:10px"><b>WhatsApp sudah dibuka.</b> Pesan baru terkirim setelah orang tua memilih kontak dan menekan tombol kirim di sana. Sudah dikirim?</p>
+        <div class="actions" style="margin-top:0"><button class="btn block" id="x3-btnSent" type="button" style="min-height:50px;font-size:1.1rem">Sudah terkirim</button><button class="btn ghost" id="x3-btnNotYet" type="button">Belum</button></div>
+      </div>
+      <div class="notice warn" id="x3-fileNote" hidden>Halaman ini dibuka dari file di perangkat, jadi tautan undangan belum bisa dibuka teman. Setelah file dipasang di alamat web, isi <code>CONFIG.inviteBaseUrl</code>.</div>
+      <div class="actions" style="margin-top:8px"><button class="link" id="x3-btnLater" type="button">Kirim nanti, lihat timku</button></div>
+    </div></div></section>
 
-    <!-- 3B. Form Ajak Teman (Orang Tua / Wali) -->
-    <section class="screen" id="s-p3-form" hidden>
-      <div class="panel">
-        <form class="card" id="inviteForm" novalidate autocomplete="off">
-          <span class="eyebrow">UNTUK ORANG TUA / WALI</span>
-          <h2 tabindex="-1" data-focus>Siapa yang mau diajak?</h2>
-          <p class="lead" style="margin-bottom:6px">Bagian ini diisi oleh orang tua atau wali. Anak tidak perlu menulis nomor HP. <span id="slotInfo"></span></p>
-          <div class="field"><label for="fInvNick">Nama panggilan teman</label><input id="fInvNick" type="text" maxlength="16" placeholder="contoh: Alya" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-          <div class="field"><label for="fInvPhone">Nomor WhatsApp orang tua/wali teman</label><input id="fInvPhone" type="tel" inputmode="tel" placeholder="contoh: 0812 3456 7890" autocomplete="off"><p class="hint">Bukan nomor anak. Boleh dikosongkan; undangan tetap bisa dikirim.</p></div>
-          <label class="check" id="invConsentRow" hidden><input type="checkbox" id="fInvConsent"><span>Saya sudah mendapat persetujuan orang tua/wali teman ini. Nomornya hanya dipakai penyelenggara untuk kegiatan ini, tidak untuk pemasaran.</span></label>
-          <p class="msg" id="invFormMsg" role="alert"></p>
-          <div class="actions" style="margin-top:8px">
-            <button class="btn block" id="btnP3Make" type="button">Buat Undangan</button>
-            <button class="btn ghost" id="btnP3FormBack" type="button">‹ Kembali</button>
-          </div>
-        </form>
-      </div>
-    </section>
+    <!-- 4. Tim -->
+    <section class="screen" id="s3-team" hidden><div class="panel"><div class="card center">
+      <span class="eyebrow">TIM PETUALANG</span>
+      <h2 tabindex="-1" data-focus>Tim petualanganmu</h2>
+      <div id="x3-teamRow"></div>
+      <ul class="invlist" id="x3-invList" style="text-align:left"></ul>
+      <div class="chips" id="x3-teamStats"></div>
+      <div class="notice" id="x3-simNote"></div>
+      <div class="actions"><button class="btn" id="x3-btnMore" type="button">Ajak Teman Lain</button><button class="btn ghost" id="x3-btnFinish" type="button">Selesai mengajak</button></div>
+    </div></div></section>
 
-    <!-- 3C. Kirim Undangan via WhatsApp -->
-    <section class="screen" id="s-p3-send" hidden>
-      <div class="panel">
-        <div class="card">
-          <span class="eyebrow">UNDANGAN SIAP</span>
-          <h2 tabindex="-1" data-focus>Undangan untuk <span id="sInvName"></span></h2>
-          <p class="lead" style="margin-bottom:10px">Kode undangan: <span class="codebox" id="invCodeShow"></span><br>Periksa pesannya. Boleh diubah, tapi tautannya harus tetap ada.</p>
-          <label class="lbl" for="invMsgBox">Pesan WhatsApp</label>
-          <textarea id="invMsgBox" spellcheck="true"></textarea>
-          <p class="msg" id="invSendMsg" role="alert"></p>
-          <div class="actions" style="margin-top:6px">
-            <a class="btn wa block" id="btnP3Wa" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
-            <button class="btn ghost block" id="btnP3Copy" type="button">Salin pesan</button>
-            <button class="link" id="btnP3Restore" type="button">Kembalikan pesan awal</button>
-          </div>
-          <div class="notice warn" id="p3ConfirmBox" hidden>
-            <p style="font-size:.95rem;margin-bottom:10px"><b>WhatsApp sudah dibuka.</b> Pesan baru terkirim setelah orang tua memilih kontak dan menekan tombol kirim di sana. Sudah dikirim?</p>
-            <div class="actions" style="margin-top:0">
-              <button class="btn block" id="btnP3Sent" type="button" style="min-height:50px;font-size:1.1rem">Sudah terkirim</button>
-              <button class="btn ghost" id="btnP3NotYet" type="button">Belum</button>
-            </div>
-          </div>
-          <div class="notice warn" id="fileNote" hidden>Halaman ini dibuka dari file di perangkat, jadi tautan undangan belum bisa dibuka teman. Setelah file dipasang di alamat web, isi <code>CONFIG.inviteBaseUrl</code>.</div>
-          <div class="actions" style="margin-top:8px"><button class="link" id="btnP3Later" type="button">Kirim nanti, lihat timku</button></div>
-        </div>
-      </div>
-    </section>
+    <!-- 5. Penutup -->
+    <section class="screen" id="s3-closing" hidden><div class="panel center"><div class="card">
+      <h2 tabindex="-1" data-focus>Tim petualanganmu mulai terbentuk!</h2>
+      <div id="x3-closeTeam"></div>
+      <p class="lead">Semakin banyak teman yang bergabung, semakin seru tantangan yang akan kita selesaikan.</p>
+      <p class="lead" style="margin-bottom:0"><b>Siapkan dirimu. Kita akan segera merencanakan sesuatu bersama.</b></p>
+      <div class="chips" id="x3-closeStats"></div>
+      <div class="notice" id="x3-closeNote"></div>
+      <div class="actions"><button class="link" id="x3-btnMore2" type="button">Ajak teman lagi</button></div>
+    </div></div></section>
 
-    <!-- 3D. Tim Petualang -->
-    <section class="screen" id="s-p3-team" hidden>
-      <div class="panel">
-        <div class="card center">
-          <span class="eyebrow">TIM PETUALANG</span>
-          <h2 tabindex="-1" data-focus>Tim petualanganmu</h2>
-          <div id="teamRow"></div>
-          <ul class="invlist" id="invList" style="text-align:left"></ul>
-          <div class="chips" id="teamStats"></div>
-          <div class="notice" id="simNote"></div>
-          <div class="actions">
-            <button class="btn" id="btnP3More" type="button">Ajak Teman Lain</button>
-            <button class="btn ghost" id="btnP3Finish" type="button">Selesai mengajak</button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Penerima undangan -->
+    <section class="screen" id="s3-recv" hidden><div class="panel center on-sky">
+      <span class="eyebrow">UNDANGAN PETUALANGAN</span>
+      <h1 tabindex="-1" data-focus id="x3-rTitle"></h1>
+      <div class="card">
+        <div class="pass-av" id="x3-rAvatar" aria-hidden="true"></div>
+        <p style="margin-bottom:2px;color:var(--ink-soft)">Pengundang</p>
+        <div class="codebox" id="x3-rInviter" style="font-family:var(--font-display);letter-spacing:.02em;font-size:1.3rem"></div>
+        <p class="lead" style="margin:14px 0 4px"><b>Misi Piknik Bersama: Petualangan Pecahan</b></p>
+        <p>Kita akan membentuk tim, merencanakan bekal piknik, dan menyelesaikan tantangan bersama.</p>
+        <ul class="info" id="x3-rInfo"></ul>
+        <div class="actions"><button class="btn" id="x3-btnJoinMe" type="button">Aku Mau Ikut!</button></div>
+        <p class="hint" style="margin-top:12px">Membuka undangan belum membuatmu jadi peserta. Kamu perlu mendaftar dan memilih avatarmu sendiri.</p>
+      </div></div></section>
 
-    <!-- 3E. Penutup Akhir -->
-    <section class="screen" id="s-p3-closing" hidden>
-      <div class="panel center">
-        <div class="card">
-          <span class="eyebrow">SEMUA TAHAP SELESAI</span>
-          <h2 tabindex="-1" data-focus>Tim petualanganmu mulai terbentuk!</h2>
-          <div id="closeTeam"></div>
-          <p class="lead">Semakin banyak teman yang bergabung, semakin seru tantangan yang akan kita selesaikan.</p>
-          <p class="lead" style="margin-bottom:0"><b>Siapkan dirimu. Kita akan segera merencanakan sesuatu bersama.</b></p>
-          <div class="chips" id="closeStats"></div>
-          <div class="notice" id="closeNote"></div>
-          <div class="actions">
-            <button class="btn" id="btnP3More2" type="button">Ajak teman lagi</button>
-            <button class="link" id="btnResetAll" type="button">Mulai ulang dari awal (hapus data di perangkat ini)</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3F. Penerima Undangan (saat tautan ?undangan=KODE dibuka teman) -->
-    <section class="screen" id="s-p3-recv" hidden>
-      <div class="panel center on-sky">
-        <span class="eyebrow">UNDANGAN PETUALANGAN</span>
-        <h1 tabindex="-1" data-focus id="rTitle"></h1>
-        <div class="card">
-          <div class="solo-av" id="rAvatar" aria-hidden="true"></div>
-          <p style="margin-bottom:2px;color:var(--ink-soft)">Pengundang</p>
-          <div class="codebox" id="rInviter" style="font-family:var(--font-display);letter-spacing:.02em;font-size:1.3rem"></div>
-          <p class="lead" style="margin:14px 0 4px"><b>Misi Piknik Bersama: Petualangan Pecahan</b></p>
-          <p>Kita akan membentuk tim, merencanakan bekal piknik, dan menyelesaikan tantangan bersama.</p>
-          <ul class="info" id="rInfo"></ul>
-          <div class="actions"><button class="btn" id="btnJoinMe" type="button">Aku Mau Ikut!</button></div>
-          <p class="hint" style="margin-top:12px">Membuka undangan belum membuatmu jadi peserta. Kamu perlu mendaftar dan memilih avatarmu sendiri.</p>
-        </div>
-      </div>
-    </section>
   </main>
 </div>
 
 <script>
 (function () {
   'use strict';
-
-  /* ==========================================================
-     KONFIGURASI TERPADU (TAHAP 01, 02, DAN 03)
-     ========================================================== */
-  var CONFIG = {
-    missionId: 'piknik-pecahan',
-    schemaVersion: 1,
-    storageKey: 'dampingMission:piknik-pecahan:v1',
-    invitesKey: 'dampingMission:piknik-pecahan:invites:v1',
-    outboxKey: 'dampingMission:piknik-pecahan:outbox:v1',
-    backendUrl: null,                   // endpoint POST antrean kejadian. null = hanya simpan lokal
-    organizerWhatsapp: '6285715766675', // WhatsApp penyelenggara (format internasional tanpa +)
-    inviteBaseUrl: null,                // alamat web publik file gabungan ini, mis. 'https://contoh.id/misi.html'
-    maxInvites: 3,
-    codePattern: /^[A-Z0-9-]{4,12}$/,
-    event: { date: null, time: null, place: null },
-    verifyCode: function (code) { return Promise.resolve(true); },
-    fetchStatuses: function (codes) { return Promise.resolve(null); }
-  };
-
-  var STAGES = { s1: '01-perkenalan', s2: '02-data-diri', s3: '03-ajak-teman' };
-  var NICK_RE = /^[\p{L}][\p{L}\p{M}'’ -]{1,15}$/u;
-  var NAME_RE = /^[\p{L}][\p{L}\p{M}.'’ -]{1,39}$/u;
-  var INV_RE = /^[A-Z0-9]{6,12}$/;
-  var STATUS = ['dibuat', 'dibagikan', 'dibuka', 'mendaftar', 'bergabung'];
-  var LABEL = { dibuat: 'Dibuat', dibagikan: 'Dibagikan', dibuka: 'Dibuka', mendaftar: 'Mendaftar', bergabung: 'Bergabung' };
-
-  /* ==========================================================
-     PENYIMPANAN & ANTREAN BACKEND
-     ========================================================== */
+  var DM = window.DampingMission = window.DampingMission || {};
+  var KEYS = ['dampingMission:piknik-pecahan:v1', 'dampingMission:piknik-pecahan:invites:v1', 'dampingMission:piknik-pecahan:outbox:v1'];
+  var STAGES = ['01-perkenalan', '02-data-diri', '03-ajak-teman'];
   var mem = {};
   var storage = (function () {
-    try {
-      var k = '__dm_test__';
-      window.localStorage.setItem(k, '1');
-      window.localStorage.removeItem(k);
-      return window.localStorage;
-    } catch (e) {
+    try { var k = '__dm_test__'; window.localStorage.setItem(k, '1'); window.localStorage.removeItem(k); return window.localStorage; }
+    catch (e) {
       return {
         getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
         setItem: function (k, v) { mem[k] = String(v); },
@@ -820,109 +733,9 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
       };
     }
   })();
+  DM.storage = storage;
 
-  function iso() { return new Date().toISOString(); }
-  function jget(k, d) { try { var r = storage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-  function jset(k, v) { try { storage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-
-  var Store = {
-    blank: function () {
-      var p = {};
-      p[STAGES.s1] = { status: 'not_started', startedAt: null, completedAt: null };
-      p[STAGES.s2] = { status: 'not_started', startedAt: null, completedAt: null };
-      p[STAGES.s3] = { status: 'not_started', startedAt: null, completedAt: null };
-      return {
-        schemaVersion: CONFIG.schemaVersion,
-        missionId: CONFIG.missionId,
-        participant: null,
-        profile: null,
-        invitedByCode: null,
-        progress: p,
-        createdAt: iso(),
-        updatedAt: iso()
-      };
-    },
-    read: function () {
-      var d = jget(CONFIG.storageKey, null);
-      if (!d || d.schemaVersion !== CONFIG.schemaVersion || !d.progress) return this.blank();
-      [STAGES.s1, STAGES.s2, STAGES.s3].forEach(function (st) {
-        if (!d.progress[st]) d.progress[st] = { status: 'not_started', startedAt: null, completedAt: null };
-      });
-      return d;
-    },
-    write: function (d) {
-      d.updatedAt = iso();
-      jset(CONFIG.storageKey, d);
-      return d;
-    },
-    clear: function () {
-      try {
-        storage.removeItem(CONFIG.storageKey);
-        storage.removeItem(CONFIG.invitesKey);
-      } catch (e) {}
-    },
-    markStarted: function (stageId) {
-      var d = this.read(), s = d.progress[stageId];
-      if (s && s.status === 'not_started') { s.status = 'in_progress'; s.startedAt = iso(); this.write(d); }
-    },
-    setParticipant: function (p) {
-      var d = this.read();
-      d.participant = { code: p.code, nickname: p.nickname, avatarId: p.avatarId, joinedAt: iso(), invitedByCode: d.invitedByCode || null };
-      var s = d.progress[STAGES.s1];
-      if (s.status === 'not_started') { s.status = 'in_progress'; s.startedAt = iso(); }
-      this.write(d);
-      this.enqueue('participant.joined', { participant: d.participant });
-      return d;
-    },
-    completeStage: function (stageId, extraPayload) {
-      var d = this.read(), s = d.progress[stageId];
-      if (s && s.status !== 'completed') {
-        s.status = 'completed'; s.completedAt = iso();
-        this.write(d);
-        var payload = Object.assign({ stageId: stageId, completedAt: s.completedAt, participant: d.participant }, extraPayload || {});
-        this.enqueue('stage.completed', payload);
-      }
-      return d;
-    },
-    enqueue: function (type, payload) {
-      var q = jget(CONFIG.outboxKey, []);
-      q.push({ type: type, at: iso(), missionId: CONFIG.missionId, payload: payload });
-      jset(CONFIG.outboxKey, q);
-      this.flush();
-    },
-    flush: function () {
-      if (!CONFIG.backendUrl || typeof fetch !== 'function') return;
-      var q = jget(CONFIG.outboxKey, []);
-      if (!q.length) return;
-      try {
-        fetch(CONFIG.backendUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q), keepalive: true })
-          .then(function (r) { if (r.ok) storage.removeItem(CONFIG.outboxKey); })
-          .catch(function () {});
-      } catch (e) {}
-    }
-  };
-
-  function getInvites() { var l = jget(CONFIG.invitesKey, []); return Array.isArray(l) ? l : []; }
-  function saveInvites(l) { jset(CONFIG.invitesKey, l); }
-
-  function encodeToken(o) {
-    var bytes = new TextEncoder().encode(JSON.stringify(o)), bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function decodeToken(t) {
-    try {
-      var b = String(t).replace(/-/g, '+').replace(/_/g, '/');
-      while (b.length % 4) b += '=';
-      var bin = atob(b), bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (e) { return null; }
-  }
-
-  /* ==========================================================
-     AVATAR & ILUSTRASI
-     ========================================================== */
+  /* ===== Avatar (dipakai ketiga tahap) ===== */
   var DARK = '#2b1d14';
   function face(skin, o) {
     o = o || {};
@@ -940,13 +753,11 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
       '<path d="M42 74 Q50 84 58 74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>' +
       '<path d="M27 80 L30 101 M73 80 L70 101" stroke="#000" stroke-opacity=".14" stroke-width="5" stroke-linecap="round"/>';
   }
-
   var AVATARS = [
     { id: 'penjelajah', name: 'Si Penjelajah', bg: '#d9f0c9', svg: function () {
       var sk = '#F3CFA9', hair = '#3a2518';
       return torso(sk, '#5fb36a') +
-        '<path d="M28 44 Q26 33 34 29 L35 46Z" fill="' + hair + '"/><path d="M72 44 Q74 33 66 29 L65 46Z" fill="' + hair + '"/>' +
-        face(sk) +
+        '<path d="M28 44 Q26 33 34 29 L35 46Z" fill="' + hair + '"/><path d="M72 44 Q74 33 66 29 L65 46Z" fill="' + hair + '"/>' + face(sk) +
         '<ellipse cx="50" cy="35" rx="35" ry="7.5" fill="#d9a85a"/><path d="M31 34 Q31 9 50 9 Q69 9 69 34 Z" fill="#e8bc6c"/>' +
         '<rect x="31" y="26" width="38" height="6" fill="#b4472f"/><ellipse cx="50" cy="42" rx="22" ry="2.5" fill="#000" opacity=".08"/>';
     } },
@@ -954,8 +765,7 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
       var sk = '#DDA67A';
       return torso(sk, '#f2802e') +
         '<path d="M23 50 Q21 16 50 14 Q79 16 77 50 Q77 67 84 83 Q50 92 16 83 Q23 67 23 50Z" fill="#2a9d8f"/>' +
-        '<ellipse cx="50" cy="49" rx="20" ry="23" fill="#1f7a6f"/>' +
-        face(sk, { w: 17, h: 20, cy: 49, ears: false }) +
+        '<ellipse cx="50" cy="49" rx="20" ry="23" fill="#1f7a6f"/>' + face(sk, { w: 17, h: 20, cy: 49, ears: false }) +
         '<path d="M30 30 Q50 14 70 30" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>';
     } },
     { id: 'gesit', name: 'Si Gesit', bg: '#ffe2b8', svg: function () {
@@ -990,17 +800,178 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
       for (i = 0; i < back.length; i++) out += '<circle cx="' + back[i][0] + '" cy="' + back[i][1] + '" r="' + back[i][2] + '" fill="' + h + '"/>';
       out += torso(sk, '#ee5b4f') + face(sk);
       for (i = 0; i < front.length; i++) out += '<circle cx="' + front[i][0] + '" cy="' + front[i][1] + '" r="' + front[i][2] + '" fill="' + h + '"/>';
-      out += '<path d="M28 41 Q50 33 72 41 L72 46 Q50 38 28 46Z" fill="#ffc23d"/>' +
-        '<path d="M72 41 L85 35 L83 49Z" fill="#ffc23d"/>' +
+      out += '<path d="M28 41 Q50 33 72 41 L72 46 Q50 38 28 46Z" fill="#ffc23d"/><path d="M72 41 L85 35 L83 49Z" fill="#ffc23d"/>' +
         '<circle cx="36" cy="41" r="1.2" fill="#fff"/><circle cx="46" cy="39" r="1.2" fill="#fff"/><circle cx="56" cy="39" r="1.2" fill="#fff"/><circle cx="65" cy="41" r="1.2" fill="#fff"/>';
       return out;
     } }
   ];
-
   function hasAvatar(id) { for (var i = 0; i < AVATARS.length; i++) if (AVATARS[i].id === id) return true; return false; }
   function avatarById(id) { for (var i = 0; i < AVATARS.length; i++) if (AVATARS[i].id === id) return AVATARS[i]; return AVATARS[0]; }
   function avatarSVG(a) { return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + a.svg() + '</svg>'; }
+  DM.AVATARS = AVATARS; DM.hasAvatar = hasAvatar; DM.avatarById = avatarById; DM.avatarSVG = avatarSVG;
 
+  /* ===== Alur antar tahap ===== */
+  var reg = {}, recipient = null, dots = document.getElementById('dots');
+  function readRec() { try { return JSON.parse(storage.getItem(KEYS[0]) || 'null'); } catch (e) { return null; } }
+  function stageNow() {
+    var pr = (readRec() || {}).progress || {};
+    function done(id) { return !!(pr[id] && pr[id].status === 'completed'); }
+    return !done(STAGES[0]) ? 1 : !done(STAGES[1]) ? 2 : 3;
+  }
+  function setStage(n) {
+    for (var i = 0; i < dots.children.length; i++) dots.children[i].className = i < n - 1 ? 'done' : (i === n - 1 ? 'on' : '');
+    dots.setAttribute('aria-label', 'Tahap ' + n + ' dari ' + dots.children.length);
+    dots.hidden = false;
+  }
+  function hideAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) { s.hidden = true; s.classList.remove('is-active'); });
+  }
+  DM.register = function (n, fn) { reg[n] = fn; };
+  DM.setRecipient = function (fn) { recipient = fn; };
+  DM.show = function (n) { hideAll(); setStage(n); reg[n](); };
+  DM.beginAsInvitee = function (code) {   // teman yang diundang menekan "Aku Mau Ikut!"
+    var d = readRec(), t = new Date().toISOString();
+    if (!d) d = { schemaVersion: 1, missionId: 'piknik-pecahan', participant: null, progress: {}, createdAt: t, updatedAt: t };
+    if (!d.participant && !d.invitedBy) d.invitedBy = code;
+    try { storage.setItem(KEYS[0], JSON.stringify(d)); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    recipient = null;
+    DM.show(stageNow());
+  };
+  DM.resetAll = function () {
+    KEYS.forEach(function (k) { try { storage.removeItem(k); } catch (e) {} });
+    window.location.reload();
+  };
+  DM.boot = function () {
+    if (recipient) { dots.hidden = true; hideAll(); recipient(); } else DM.show(stageNow());
+  };
+})();
+
+/* ===== TAHAP 01 · PERKENALAN ===== */
+(function () {
+  'use strict';
+  var DM = window.DampingMission;
+
+  /* ==========================================================
+     KONFIGURASI & PENYIMPANAN DATA PESERTA
+     Struktur ini sengaja dibuat stabil supaya HTML tahap 02, 03, dst.
+     bisa membaca/menulis format yang sama (lihat window.DampingMission).
+     ========================================================== */
+  var CONFIG = {
+    missionId: 'piknik-pecahan',
+    stageId: '01-perkenalan',
+    schemaVersion: 1,
+    storageKey: 'dampingMission:piknik-pecahan:v1',
+    outboxKey: 'dampingMission:piknik-pecahan:outbox:v1',
+    // Isi dengan URL endpoint saat backend siap. null = hanya simpan lokal.
+    backendUrl: null,
+    // Format kode peserta (huruf besar/angka/tanda hubung, 4-12 karakter).
+    codePattern: /^[A-Z0-9-]{4,12}$/,
+    // Pengait validasi kode ke backend nanti. Sekarang hanya cek format.
+    verifyCode: function (code) { return Promise.resolve(true); }
+  };
+
+  var storage = DM.storage;
+
+  function iso() { return new Date().toISOString(); }
+
+  /*
+    Bentuk data:
+    {
+      schemaVersion: 1,
+      missionId: "piknik-pecahan",
+      participant: { code, nickname, avatarId, joinedAt } | null,
+      progress: { "01-perkenalan": { status: "not_started"|"in_progress"|"completed", startedAt, completedAt } },
+      createdAt, updatedAt
+    }
+  */
+  var Store = {
+    blank: function () {
+      var p = {};
+      p[CONFIG.stageId] = { status: 'not_started', startedAt: null, completedAt: null };
+      return { schemaVersion: CONFIG.schemaVersion, missionId: CONFIG.missionId, participant: null, progress: p, createdAt: iso(), updatedAt: iso() };
+    },
+    read: function () {
+      try {
+        var raw = storage.getItem(CONFIG.storageKey);
+        if (!raw) return this.blank();
+        var d = JSON.parse(raw);
+        if (!d || d.schemaVersion !== CONFIG.schemaVersion || !d.progress) return this.blank();
+        if (!d.progress[CONFIG.stageId]) d.progress[CONFIG.stageId] = { status: 'not_started', startedAt: null, completedAt: null };
+        return d;
+      } catch (e) { return this.blank(); }
+    },
+    write: function (d) {
+      d.updatedAt = iso();
+      try { storage.setItem(CONFIG.storageKey, JSON.stringify(d)); } catch (e) {}
+      return d;
+    },
+    clear: function () {
+      try { storage.removeItem(CONFIG.storageKey); } catch (e) {}
+    },
+    markStarted: function () {
+      var d = this.read(), s = d.progress[CONFIG.stageId];
+      if (s.status === 'not_started') { s.status = 'in_progress'; s.startedAt = iso(); this.write(d); }
+    },
+    setParticipant: function (p) {
+      var d = this.read();
+      d.participant = { code: p.code, nickname: p.nickname, avatarId: p.avatarId, joinedAt: iso() };
+      var s = d.progress[CONFIG.stageId];
+      if (s.status === 'not_started') { s.status = 'in_progress'; s.startedAt = iso(); }
+      this.write(d);
+      this.enqueue('participant.joined', { participant: d.participant, invitedBy: d.invitedBy || null });
+      return d;
+    },
+    completeStage: function () {
+      var d = this.read(), s = d.progress[CONFIG.stageId];
+      if (s.status !== 'completed') {
+        s.status = 'completed'; s.completedAt = iso();
+        this.write(d);
+        this.enqueue('stage.completed', { stageId: CONFIG.stageId, completedAt: s.completedAt, participant: d.participant });
+      }
+      return d;
+    },
+    /* Antrean kirim ke backend (nanti). Aman dipanggil walau backendUrl kosong. */
+    enqueue: function (type, payload) {
+      try {
+        var q = JSON.parse(storage.getItem(CONFIG.outboxKey) || '[]');
+        q.push({ type: type, at: iso(), missionId: CONFIG.missionId, payload: payload });
+        storage.setItem(CONFIG.outboxKey, JSON.stringify(q));
+      } catch (e) {}
+      this.flush();
+    },
+    flush: function () {
+      if (!CONFIG.backendUrl || typeof fetch !== 'function') return;
+      try {
+        var q = JSON.parse(storage.getItem(CONFIG.outboxKey) || '[]');
+        if (!q.length) return;
+        fetch(CONFIG.backendUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q), keepalive: true })
+          .then(function (r) { if (r.ok) storage.removeItem(CONFIG.outboxKey); })
+          .catch(function () {});
+      } catch (e) {}
+    },
+    /* localStorage tidak dibagikan lintas domain. Untuk pindah ke domain/file
+       lain, tahap berikutnya bisa menerima token ini lewat URL (#p=...). */
+    toHandoff: function () {
+      var d = this.read();
+      if (!d.participant) return null;
+      var s = d.progress[CONFIG.stageId];
+      var o = { v: 1, m: CONFIG.missionId, c: d.participant.code, n: d.participant.nickname, a: d.participant.avatarId, s: {} };
+      o.s[CONFIG.stageId] = { st: s.status, at: s.completedAt };
+      var bytes = new TextEncoder().encode(JSON.stringify(o)), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+  };
+
+  /* ==========================================================
+     AVATAR (ilustrasi 2D, digambar dengan SVG)
+     ========================================================== */
+  var AVATARS = DM.AVATARS, hasAvatar = DM.hasAvatar, avatarById = DM.avatarById, avatarSVG = DM.avatarSVG;
+
+  /* ==========================================================
+     ILUSTRASI PIKNIK
+     ========================================================== */
   function buildScene() {
     var kids = ['penjelajah', 'ceria', 'gesit'], xs = [59, 143, 227], k = '';
     for (var i = 0; i < kids.length; i++) {
@@ -1029,106 +1000,30 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
   }
 
   /* ==========================================================
-     UTILITAS TAMPILAN & NAVIGASI
+     UTILITAS TAMPILAN
      ========================================================== */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var SCREEN_META = {
-    'envelope':   { tab: 1, step: 1, max: 4 },
-    'letter':     { tab: 1, step: 1, max: 4 },
-    'adventure':  { tab: 1, step: 2, max: 4 },
-    'join':       { tab: 1, step: 3, max: 4 },
-    'joined':     { tab: 1, step: 3, max: 4 },
-    'closing':    { tab: 1, step: 4, max: 4 },
-    'done':       { tab: 1, step: 5, max: 4 },
-    'p2-intro':   { tab: 2, step: 1, max: 4 },
-    'p2-form':    { tab: 2, step: 2, max: 4 },
-    'p2-send':    { tab: 2, step: 3, max: 4 },
-    'p2-done':    { tab: 2, step: 4, max: 4 },
-    'p3-intro':   { tab: 3, step: 1, max: 4 },
-    'p3-form':    { tab: 3, step: 2, max: 4 },
-    'p3-send':    { tab: 3, step: 3, max: 4 },
-    'p3-team':    { tab: 3, step: 4, max: 4 },
-    'p3-closing': { tab: 3, step: 5, max: 4 },
-    'p3-recv':    { tab: 0, step: 0, max: 0 }
-  };
-
-  var current = null, dots = $('#dots'), tabsNav = $('#stageTabs');
-
-  function updateTabs() {
-    var rec = Store.read();
-    var hasP = !!rec.participant;
-    var s1Done = rec.progress[STAGES.s1].status === 'completed';
-    var s2Done = rec.progress[STAGES.s2].status === 'completed';
-    var s3Done = rec.progress[STAGES.s3].status === 'completed';
-
-    $$('.stab', tabsNav).forEach(function (btn) {
-      var t = Number(btn.dataset.tab);
-      if (t === 1) {
-        btn.disabled = false;
-        btn.classList.toggle('done', s1Done);
-      } else if (t === 2) {
-        btn.disabled = !hasP;
-        btn.classList.toggle('done', s2Done);
-      } else if (t === 3) {
-        btn.disabled = !hasP;
-        btn.classList.toggle('done', s3Done);
-      }
-    });
-  }
+  var STEP = { envelope: 1, letter: 1, adventure: 2, join: 3, joined: 3, closing: 4, done: 5 };
+  var current = null, dots = document.createElement('div');
 
   function go(name) {
-    var next = $('#s-' + name);
+    var next = $('#s1-' + name);
     if (!next) return;
     if (current) { current.hidden = true; current.classList.remove('is-active'); }
     next.hidden = false;
     void next.offsetWidth;
     next.classList.add('is-active');
     current = next;
-
-    var meta = SCREEN_META[name] || { tab: 0, step: 0, max: 0 };
-    tabsNav.hidden = meta.tab === 0;
-    dots.hidden = meta.step === 0;
-
-    if (meta.tab > 0) {
-      updateTabs();
-      $$('.stab', tabsNav).forEach(function (btn) {
-        btn.classList.toggle('active', Number(btn.dataset.tab) === meta.tab);
-      });
-    }
-    if (meta.step > 0) {
-      $$('i', dots).forEach(function (d, i) {
-        d.className = (i + 1 < meta.step) ? 'done' : (i + 1 === meta.step ? 'on' : '');
-      });
-      dots.setAttribute('aria-label', meta.step > meta.max ? 'Tahap ini selesai' : 'Langkah ' + meta.step + ' dari ' + meta.max);
-    }
-
+    var step = STEP[name];
+    $$('i', dots).forEach(function (d, i) { d.className = (i + 1 < step) ? 'done' : (i + 1 === step ? 'on' : ''); });
+    dots.setAttribute('aria-label', step > 4 ? 'Semua langkah selesai' : 'Langkah ' + step + ' dari 4');
     window.scrollTo(0, 0);
     var f = $('[data-focus]', next);
     if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   }
-
-  // Navigasi cepat antar-tahap lewat tab atas
-  $$('.stab', tabsNav).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (btn.disabled) return;
-      var t = Number(btn.dataset.tab);
-      var rec = Store.read();
-      if (t === 1) {
-        if (rec.participant && rec.progress[STAGES.s1].status === 'completed') { renderDone01(rec); go('done'); }
-        else if (rec.participant) { renderJoined01(rec.participant); go('joined'); }
-        else go('envelope');
-      } else if (t === 2 && rec.participant) {
-        enterStage02();
-      } else if (t === 3 && rec.participant) {
-        enterStage03();
-      }
-    });
-  });
 
   function confetti(n) {
     if (reduce) return;
@@ -1152,6 +1047,334 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
     setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 4800);
   }
 
+  /* ==========================================================
+     ALUR
+     ========================================================== */
+  $('#x1-scene').innerHTML = buildScene();
+
+  // --- A. Amplop
+  var opening = false;
+  var beats = $$('#s1-letter .beat'), bi = 0;
+  var btnNext = $('#x1-btnNext'), btnYes = $('#x1-btnYes');
+
+  $('#x1-btnOpen').addEventListener('click', function () {
+    if (opening) return;
+    opening = true;
+    this.disabled = true;
+    Store.markStarted();
+    $('#x1-envelope').classList.add('open');
+    setTimeout(function () { go('letter'); }, reduce ? 60 : 1500);
+  });
+
+  // --- B. Surat bertahap
+  function scrollTo(el) {
+    try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+  btnNext.addEventListener('click', function () {
+    if (bi >= beats.length - 1) return;
+    bi++;
+    var b = beats[bi];
+    b.hidden = false;
+    b.classList.add('show');
+    var last = bi === beats.length - 1;
+    // beat terakhir = tanda tangan; tombol "Aku Mau Ikut!" muncul bersama kalimat pertanyaan
+    if (bi === beats.length - 2) {
+      // tampilkan sekalian tanda tangan setelah pertanyaan
+      var sign = beats[beats.length - 1];
+      sign.hidden = false; sign.classList.add('show');
+      bi = beats.length - 1;
+      btnNext.hidden = true;
+      btnYes.hidden = false;
+      setTimeout(function () { scrollTo(btnYes); }, 120);
+    } else if (!last) {
+      setTimeout(function () { scrollTo(btnNext); }, 120);
+    }
+  });
+  btnYes.addEventListener('click', function () { go('adventure'); });
+
+  // --- C. Petualangan
+  $('#x1-btnToJoin').addEventListener('click', function () { go('join'); });
+
+  // --- D. Bergabung
+  var nick = $('#x1-nick'), code = $('#x1-code'), msg = $('#x1-joinMsg');
+  var grid = $('#x1-avatarGrid'), pvAvatar = $('#x1-pvAvatar'), pvName = $('#x1-pvName');
+  var chosen = null, avBtns = [];
+
+  AVATARS.forEach(function (a, idx) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'av';
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', 'false');
+    b.setAttribute('aria-label', a.name);
+    b.tabIndex = idx === 0 ? 0 : -1;
+    b.dataset.id = a.id;
+    b.style.setProperty('--bg', a.bg);
+    b.innerHTML = '<span class="av-img">' + avatarSVG(a) + '</span><span class="av-name">' + a.name + '</span><span class="av-check" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function () { pick(a.id); });
+    b.addEventListener('keydown', function (e) {
+      var d = 0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') d = 1;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') d = -1;
+      if (!d) return;
+      e.preventDefault();
+      var n = (idx + d + AVATARS.length) % AVATARS.length;
+      pick(AVATARS[n].id);
+      avBtns[n].focus();
+    });
+    grid.appendChild(b);
+    avBtns.push(b);
+  });
+
+  function pick(id) {
+    chosen = id;
+    avBtns.forEach(function (b) {
+      var on = b.dataset.id === id;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    pvAvatar.innerHTML = avatarSVG(avatarById(id));
+    clearMsg();
+  }
+  function clearMsg() {
+    msg.textContent = '';
+    nick.classList.remove('bad'); code.classList.remove('bad');
+  }
+  function fail(text, el) {
+    msg.textContent = text;
+    if (el) {
+      el.classList.add('bad');
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+      el.focus();
+    } else {
+      grid.classList.remove('shake'); void grid.offsetWidth; grid.classList.add('shake');
+    }
+  }
+  function cleanNick(v) { return v.replace(/\s+/g, ' ').trim(); }
+  function validNick(v) { return /^[\p{L}][\p{L}\p{M}'’ -]{1,15}$/u.test(v); }
+  function cleanCode(v) { return v.toUpperCase().replace(/[^A-Z0-9-]/g, ''); }
+
+  nick.addEventListener('input', function () {
+    var v = cleanNick(nick.value);
+    pvName.textContent = v ? 'Halo, ' + v + '!' : 'Siapa namamu?';
+    clearMsg();
+  });
+  code.addEventListener('input', function () {
+    var pos = code.selectionStart;
+    var before = code.value.length;
+    code.value = cleanCode(code.value);
+    try { var np = Math.max(0, (pos || 0) - (before - code.value.length)); code.setSelectionRange(np, np); } catch (e) {}
+    clearMsg();
+  });
+  $('#x1-btnBackAdv').addEventListener('click', function () { go('adventure'); });
+
+  // Isi otomatis kode dari tautan (?kode=ABCD12), bila ada
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var pre = qs.get('kode') || qs.get('code');
+    if (pre) code.value = cleanCode(pre).slice(0, 12);
+  } catch (e) {}
+
+  var joining = false;
+  $('#x1-joinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (joining) return;
+    clearMsg();
+    var nm = cleanNick(nick.value), cd = cleanCode(code.value);
+    if (!nm) return fail('Tulis nama panggilanmu dulu ya.', nick);
+    if (!validNick(nm)) return fail('Nama panggilan pakai huruf saja ya (2–16 huruf).', nick);
+    if (!cd) return fail('Masukkan kode peserta dari pendampingmu.', code);
+    if (!CONFIG.codePattern.test(cd)) return fail('Kodenya belum pas. Cek lagi kartumu, ya (4–12 huruf atau angka).', code);
+    if (!chosen) return fail('Pilih salah satu avatar dulu, ya!', null);
+
+    joining = true;
+    var btn = $('#x1-btnJoin');
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa kode…';
+    Promise.resolve(CONFIG.verifyCode(cd)).catch(function () { return false; }).then(function (ok) {
+      joining = false;
+      btn.disabled = false;
+      btn.textContent = 'Bergabung!';
+      if (!ok) return fail('Kode ini belum dikenali. Tanyakan lagi ke pendampingmu, ya.', code);
+      var rec = Store.setParticipant({ code: cd, nickname: nm, avatarId: chosen });
+      renderJoined(rec.participant);
+      go('joined');
+      confetti(40);
+    });
+  });
+
+  // --- E. Konfirmasi bergabung
+  function renderJoined(p) {
+    var av = avatarSVG(avatarById(p.avatarId));
+    $('#x1-jAvatar').innerHTML = av;
+    $('#x1-jName').textContent = p.nickname;
+    $('#x1-jCode').textContent = p.code;
+    $('#x1-jTitle').textContent = 'Kamu resmi bergabung!';
+  }
+  $('#x1-btnToClosing').addEventListener('click', function () { go('closing'); });
+
+  // --- F. Penutup
+  $('#x1-btnReady').addEventListener('click', function () {
+    var rec = Store.completeStage();
+    renderDone(rec);
+    go('done');
+    confetti(70);
+  });
+
+  // --- G. Selesai
+  function renderDone(rec) {
+    var p = rec.participant, s = rec.progress[CONFIG.stageId];
+    $('#x1-dAvatar').innerHTML = avatarSVG(avatarById(p.avatarId));
+    $('#x1-dName').textContent = p.nickname;
+    $('#x1-dCode').textContent = p.code;
+    $('#x1-doneText').textContent = 'Hebat, ' + p.nickname + '! Kamu sudah tercatat sebagai peserta petualangan.';
+    var t = '';
+    try {
+      t = new Date(s.completedAt).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { t = s.completedAt || ''; }
+    $('#x1-doneTime').textContent = 'Selesai: ' + t;
+  }
+  $('#x1-btnToStage2').addEventListener('click', function () { DM.show(2); });
+  var resetArmed = false;
+  $('#x1-btnReset').addEventListener('click', function () {
+    if (!resetArmed) { resetArmed = true; this.textContent = 'Yakin? Ketuk sekali lagi untuk menghapus data'; return; }
+    DM.resetAll();
+  });
+
+  /* ==========================================================
+     MULAI (atau lanjutkan jika sudah pernah masuk)
+     ========================================================== */
+  DM.register(1, function () {
+    var rec = Store.read();
+    if (rec.participant && rec.progress[CONFIG.stageId].status === 'completed') {
+      renderDone(rec); go('done');
+    } else if (rec.participant) {
+      renderJoined(rec.participant); go('joined');
+    } else {
+      go('envelope');
+    }
+  });
+
+  DM.stage01 = { config: CONFIG, store: Store };
+})();
+
+/* ===== TAHAP 02 · DATA DIRI ===== */
+(function () {
+  'use strict';
+  var DM = window.DampingMission;
+
+  /* ==========================================================
+     KONFIGURASI (diisi penyelenggara)
+     ========================================================== */
+  var CONFIG = {
+    missionId: 'piknik-pecahan',
+    stageId: '02-data-diri',
+    schemaVersion: 1,
+    storageKey: 'dampingMission:piknik-pecahan:v1',          // sama dengan HTML 01
+    outboxKey: 'dampingMission:piknik-pecahan:outbox:v1',
+    backendUrl: null,                  // endpoint POST antrean kejadian. null = hanya simpan lokal (SIMULASI)
+    organizerWhatsapp: '6285715766675',// WhatsApp penyelenggara (format internasional tanpa +)
+  };
+  var CODE_RE = /^[A-Z0-9-]{4,12}$/;
+  var NICK_RE = /^[\p{L}][\p{L}\p{M}'’ -]{1,15}$/u;
+  var NAME_RE = /^[\p{L}][\p{L}\p{M}.'’ -]{1,39}$/u;
+
+  var storage = DM.storage;
+  function iso() { return new Date().toISOString(); }
+  function jget(k, d) { try { var r = storage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+  function jset(k, v) { try { storage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* Penyimpanan peserta: format sama dengan HTML 01. Data diri disimpan di d.profile. */
+  function blankRec() {
+    var p = {}; p[CONFIG.stageId] = { status: 'not_started', startedAt: null, completedAt: null };
+    return { schemaVersion: 1, missionId: CONFIG.missionId, participant: null, progress: p, createdAt: iso(), updatedAt: iso() };
+  }
+  function readRec() {
+    var d = jget(CONFIG.storageKey, null);
+    if (!d || d.schemaVersion !== 1 || !d.progress) return blankRec();
+    if (!d.progress[CONFIG.stageId]) d.progress[CONFIG.stageId] = { status: 'not_started', startedAt: null, completedAt: null };
+    return d;
+  }
+  function writeRec(d) { d.updatedAt = iso(); jset(CONFIG.storageKey, d); return d; }
+  function saveParticipant(p) {
+    var d = readRec();
+    d.participant = { code: p.code, nickname: p.nickname, avatarId: p.avatarId, joinedAt: p.joinedAt || null };
+    writeRec(d);
+  }
+  /* Antrean kejadian untuk backend. Aman dipanggil walau backendUrl kosong. */
+  function enqueue(type, payload) {
+    var q = jget(CONFIG.outboxKey, []);
+    q.push({ type: type, at: iso(), missionId: CONFIG.missionId, payload: payload });
+    jset(CONFIG.outboxKey, q);
+    if (!CONFIG.backendUrl || typeof fetch !== 'function') return;
+    try {
+      fetch(CONFIG.backendUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q), keepalive: true })
+        .then(function (r) { if (r.ok) storage.removeItem(CONFIG.outboxKey); }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- Token (base64url) ---------- */
+  function encodeToken(o) {
+    var bytes = new TextEncoder().encode(JSON.stringify(o)), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeToken(t) {
+    try {
+      var b = String(t).replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = atob(b), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
+  /* ==========================================================
+     AVATAR (sama dengan HTML 01)
+     ========================================================== */
+  var AVATARS = DM.AVATARS, hasAvatar = DM.hasAvatar, avatarById = DM.avatarById, avatarSVG = DM.avatarSVG;
+
+  /* ==========================================================
+     UTILITAS
+     ========================================================== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = { intro: 1, form: 2, send: 3, done: 4 };
+  var current = null, dots = document.createElement('div');
+
+  function go(name) {
+    var next = $('#s2-' + name);
+    if (!next) return;
+    if (current) { current.hidden = true; current.classList.remove('is-active'); }
+    next.hidden = false; void next.offsetWidth; next.classList.add('is-active'); current = next;
+    var step = STEP[name];
+    dots.hidden = !step;
+    if (step) {
+      $$('i', dots).forEach(function (d, i) { d.className = (i + 1 < step) ? 'done' : (i + 1 === step ? 'on' : ''); });
+      dots.setAttribute('aria-label', step > 4 ? 'Semua langkah selesai' : 'Langkah ' + step + ' dari 4');
+    }
+    window.scrollTo(0, 0);
+    var f = $('[data-focus]', next);
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function confetti(n) {
+    if (reduce) return;
+    var layer = document.createElement('div'); layer.className = 'confetti'; layer.setAttribute('aria-hidden', 'true');
+    var colors = ['#ffc23d', '#f2802e', '#ee5b4f', '#5fb36a', '#2a9d8f', '#8e6bd1', '#8fd3e8'];
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.style.left = (Math.random() * 100) + '%'; s.style.background = colors[i % colors.length];
+      s.style.width = (6 + Math.random() * 6) + 'px'; s.style.height = (8 + Math.random() * 8) + 'px';
+      s.style.animationDelay = (Math.random() * 0.6) + 's'; s.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      s.style.setProperty('--dx', ((Math.random() * 2 - 1) * 90) + 'px'); s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      layer.appendChild(s);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 4800);
+  }
   function flash(btn, text) {
     var old = btn.textContent; btn.textContent = text;
     setTimeout(function () { btn.textContent = old; }, 1600);
@@ -1171,266 +1394,120 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
     if (d.indexOf('0') === 0) d = '62' + d.slice(1); else if (d.indexOf('8') === 0) d = '62' + d;
     return /^628\d{8,11}$/.test(d) ? d : null;
   }
-  function wire(formSel, btnSel, fn) {
+  /* ==========================================================
+     ALUR DATA DIRI
+     ========================================================== */
+  var P = null, wChosen = null;
+
+
+  function boot() {
+    var tok = new URLSearchParams(location.hash.replace(/^#/, '')).get('p');
+    if (tok) {
+      var o = decodeToken(tok);
+      if (o && o.m === CONFIG.missionId && NICK_RE.test(clean(o.n)) && CODE_RE.test(String(o.c || '')) && hasAvatar(o.a)) {
+        saveParticipant({ code: o.c, nickname: clean(o.n), avatarId: o.a });
+      }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+    P = readRec().participant;
+    if (!P) { buildGrid($('#x2-wGrid'), function (id) { wChosen = id; }); go('who'); return; }
+    start();
+  }
+  function start() {
+    var rec = readRec();
+    $('#x2-iAvatar').innerHTML = avatarSVG(avatarById(P.avatarId));
+    $('#x2-iName').textContent = P.nickname; $('#x2-iCode').textContent = P.code;
+    if (rec.progress[CONFIG.stageId].status === 'completed') { renderDone(); go('done'); }
+    else if (rec.profile) { renderSend(); go('send'); }
+    else go('intro');
+  }
+
+  // --- Cadangan identitas (kalau data Tahap 1 belum terbaca)
+  function buildGrid(grid, onPick) {
+    var btns = [];
+    function pick(id) {
+      onPick(id);
+      btns.forEach(function (b) { var on = b.dataset.id === id; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    }
+    AVATARS.forEach(function (a, idx) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'av'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.setAttribute('aria-label', a.name);
+      b.tabIndex = idx === 0 ? 0 : -1; b.dataset.id = a.id; b.style.setProperty('--bg', a.bg);
+      b.innerHTML = '<span class="av-img">' + avatarSVG(a) + '</span><span class="av-name">' + a.name + '</span>';
+      b.addEventListener('click', function () { pick(a.id); });
+      b.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return; e.preventDefault();
+        var n = (idx + d + AVATARS.length) % AVATARS.length; pick(AVATARS[n].id); btns[n].focus();
+      });
+      grid.appendChild(b); btns.push(b);
+    });
+  }
+  function wire(formSel, btnSel, fn) {   // tombol tidak bergantung pada pengiriman <form> (sering diblokir di pratinjau)
     $(btnSel).addEventListener('click', fn);
     $(formSel).addEventListener('submit', function (e) { e.preventDefault(); });
     $(formSel).addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); fn(); }
     });
   }
+  $('#x2-wCode').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); });
+  function doWho() {
+    var nm = clean($('#x2-wNick').value), cd = $('#x2-wCode').value, m = $('#x2-whoMsg');
+    function bad(t, el) { m.textContent = t; if (el) el.focus(); }
+    if (!NICK_RE.test(nm)) return bad('Nama panggilan pakai huruf saja ya (2–16 huruf).', $('#x2-wNick'));
+    if (cd && !CODE_RE.test(cd)) return bad('Kode peserta belum pas (4–12 huruf atau angka). Atau kosongkan saja.', $('#x2-wCode'));
+    if (!wChosen) return bad('Pilih salah satu avatar dulu, ya!');
+    m.textContent = '';
+    saveParticipant({ code: cd || 'UJI-' + Math.random().toString(36).slice(2, 6).toUpperCase(), nickname: nm, avatarId: wChosen });
+    P = readRec().participant; start();
+  }
+  wire('#x2-whoForm', '#x2-btnWho', doWho);
 
-  /* ==========================================================
-     LOGIKA TAHAP 01: PERKENALAN & PENDAFTARAN
-     ========================================================== */
-  $('#scene').innerHTML = buildScene();
-
-  var opening = false;
-  var beats = $$('#s-letter .beat'), bi = 0;
-  var btnNext = $('#btnNext'), btnYes = $('#btnYes');
-
-  $('#btnOpen').addEventListener('click', function () {
-    if (opening) return;
-    opening = true;
-    this.disabled = true;
-    Store.markStarted(STAGES.s1);
-    $('#envelope').classList.add('open');
-    setTimeout(function () { go('letter'); }, reduce ? 60 : 1500);
+  // --- 1 → 2
+  $('#x2-btnStart').addEventListener('click', function () {
+    var rec = readRec(), s = rec.progress[CONFIG.stageId];
+    if (s.status === 'not_started') { s.status = 'in_progress'; s.startedAt = iso(); writeRec(rec); }
+    var f = rec.profile;
+    if (f) { $('#x2-fFull').value = f.fullName; $('#x2-fGrade').value = f.grade; $('#x2-fSchool').value = f.school; $('#x2-fGname').value = f.guardianName; $('#x2-fGwa').value = f.guardianWhatsapp; }
+    go('form');
   });
 
-  function scrollToEl(el) {
-    try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
-  }
-  btnNext.addEventListener('click', function () {
-    if (bi >= beats.length - 1) return;
-    bi++;
-    var b = beats[bi];
-    b.hidden = false;
-    b.classList.add('show');
-    if (bi === beats.length - 2) {
-      var sign = beats[beats.length - 1];
-      sign.hidden = false; sign.classList.add('show');
-      bi = beats.length - 1;
-      btnNext.hidden = true;
-      btnYes.hidden = false;
-      setTimeout(function () { scrollToEl(btnYes); }, 120);
-    } else if (bi < beats.length - 1) {
-      setTimeout(function () { scrollToEl(btnNext); }, 120);
-    }
-  });
-  btnYes.addEventListener('click', function () { go('adventure'); });
-  $('#btnToJoin').addEventListener('click', function () { go('join'); });
-
-  var nick = $('#nick'), code = $('#code'), msg = $('#joinMsg');
-  var grid = $('#avatarGrid'), pvAvatar = $('#pvAvatar'), pvName = $('#pvName');
-  var chosen = null, avBtns = [];
-
-  AVATARS.forEach(function (a, idx) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'av';
-    b.setAttribute('role', 'radio');
-    b.setAttribute('aria-checked', 'false');
-    b.setAttribute('aria-label', a.name);
-    b.tabIndex = idx === 0 ? 0 : -1;
-    b.dataset.id = a.id;
-    b.style.setProperty('--bg', a.bg);
-    b.innerHTML = '<span class="av-img">' + avatarSVG(a) + '</span><span class="av-name">' + a.name + '</span><span class="av-check" aria-hidden="true">✓</span>';
-    b.addEventListener('click', function () { pickAvatar(a.id); });
-    b.addEventListener('keydown', function (e) {
-      var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      var n = (idx + d + AVATARS.length) % AVATARS.length;
-      pickAvatar(AVATARS[n].id);
-      avBtns[n].focus();
-    });
-    grid.appendChild(b);
-    avBtns.push(b);
-  });
-
-  function pickAvatar(id) {
-    chosen = id;
-    avBtns.forEach(function (b) {
-      var on = b.dataset.id === id;
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-    });
-    pvAvatar.innerHTML = avatarSVG(avatarById(id));
-    clearJoinMsg();
-  }
-  function clearJoinMsg() {
-    msg.textContent = '';
-    nick.classList.remove('bad'); code.classList.remove('bad');
-  }
-  function failJoin(text, el) {
-    msg.textContent = text;
-    if (el) {
-      el.classList.add('bad');
-      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
-      el.focus();
-    } else {
-      grid.classList.remove('shake'); void grid.offsetWidth; grid.classList.add('shake');
-    }
-  }
-  function cleanCode(v) { return v.toUpperCase().replace(/[^A-Z0-9-]/g, ''); }
-
-  nick.addEventListener('input', function () {
-    var v = clean(nick.value);
-    pvName.textContent = v ? 'Halo, ' + v + '!' : 'Siapa namamu?';
-    clearJoinMsg();
-  });
-  code.addEventListener('input', function () {
-    var pos = code.selectionStart, before = code.value.length;
-    code.value = cleanCode(code.value);
-    try { var np = Math.max(0, (pos || 0) - (before - code.value.length)); code.setSelectionRange(np, np); } catch (e) {}
-    clearJoinMsg();
-  });
-  $('#btnBackAdv').addEventListener('click', function () { go('adventure'); });
-
-  var joining = false;
-  $('#joinForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (joining) return;
-    clearJoinMsg();
-    var nm = clean(nick.value), cd = cleanCode(code.value);
-    if (!nm) return failJoin('Tulis nama panggilanmu dulu ya.', nick);
-    if (!NICK_RE.test(nm)) return failJoin('Nama panggilan pakai huruf saja ya (2–16 huruf).', nick);
-    if (!cd) return failJoin('Masukkan kode peserta dari pendampingmu.', code);
-    if (!CONFIG.codePattern.test(cd)) return failJoin('Kodenya belum pas. Cek lagi kartumu, ya (4–12 huruf atau angka).', code);
-    if (!chosen) return failJoin('Pilih salah satu avatar dulu, ya!', null);
-
-    joining = true;
-    var btn = $('#btnJoin');
-    btn.disabled = true;
-    btn.textContent = 'Memeriksa kode…';
-    Promise.resolve(CONFIG.verifyCode(cd)).catch(function () { return false; }).then(function (ok) {
-      joining = false;
-      btn.disabled = false;
-      btn.textContent = 'Bergabung!';
-      if (!ok) return failJoin('Kode ini belum dikenali. Tanyakan lagi ke pendampingmu, ya.', code);
-      var rec = Store.setParticipant({ code: cd, nickname: nm, avatarId: chosen });
-      renderJoined01(rec.participant);
-      go('joined');
-      confetti(40);
-    });
-  });
-
-  function renderJoined01(p) {
-    $('#jAvatar').innerHTML = avatarSVG(avatarById(p.avatarId));
-    $('#jName').textContent = p.nickname;
-    $('#jCode').textContent = p.code;
-  }
-  $('#btnToClosing').addEventListener('click', function () { go('closing'); });
-
-  $('#btnReady').addEventListener('click', function () {
-    var rec = Store.completeStage(STAGES.s1);
-    renderDone01(rec);
-    go('done');
-    confetti(70);
-  });
-
-  function renderDone01(rec) {
-    var p = rec.participant, s = rec.progress[STAGES.s1];
-    $('#dAvatar').innerHTML = avatarSVG(avatarById(p.avatarId));
-    $('#dName').textContent = p.nickname;
-    $('#dCode').textContent = p.code;
-    $('#doneText').textContent = 'Hebat, ' + p.nickname + '! Kamu sudah tercatat sebagai peserta petualangan.';
-    var t = '';
-    try {
-      t = new Date(s.completedAt).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    } catch (e) { t = s.completedAt || ''; }
-    $('#doneTime').textContent = 'Selesai: ' + t;
-  }
-
-  $('#btnToStage02').addEventListener('click', function () {
-    enterStage02();
-  });
-
-  function resetAllData() {
-    if (window.confirm('Mulai ulang dari awal? Semua data peserta, data diri, dan undangan di perangkat ini akan dihapus.')) {
-      Store.clear();
-      window.location.href = location.pathname;
-    }
-  }
-  $('#btnReset').addEventListener('click', resetAllData);
-  $('#btnResetAll').addEventListener('click', resetAllData);
-
-  /* ==========================================================
-     LOGIKA TAHAP 02: DATA DIRI PETUALANG
-     ========================================================== */
-  function enterStage02() {
-    var rec = Store.read(), p = rec.participant;
-    if (!p) { go('envelope'); return; }
-    $('#iAvatar').innerHTML = avatarSVG(avatarById(p.avatarId));
-    $('#iName').textContent = p.nickname;
-    $('#iCode').textContent = p.code;
-
-    if (rec.progress[STAGES.s2].status === 'completed') {
-      renderDone02(); go('p2-done');
-    } else if (rec.profile) {
-      renderSend02(); go('p2-send');
-    } else {
-      go('p2-intro');
-    }
-  }
-
-  $('#btnP2Start').addEventListener('click', function () {
-    Store.markStarted(STAGES.s2);
-    var rec = Store.read(), f = rec.profile;
-    if (f) {
-      $('#fFull').value = f.fullName;
-      $('#fGrade').value = f.grade;
-      $('#fSchool').value = f.school;
-      $('#fGname').value = f.guardianName;
-      $('#fGwa').value = f.guardianWhatsapp;
-      $$('#interests input').forEach(function (cb) {
-        cb.checked = (f.interests || []).indexOf(cb.value) > -1;
-      });
-      $('#fConsent').checked = !!f.consentAt;
-    }
-    go('p2-form');
-  });
-
-  var formMsg02 = $('#formMsg');
-  function clearForm02() {
-    formMsg02.textContent = '';
-    $$('#profileForm .bad').forEach(function (el) { el.classList.remove('bad'); });
-  }
-  function formFail02(text, el) {
-    formMsg02.textContent = text;
+  // --- 2. Form
+  var formMsg = $('#x2-formMsg');
+  function clearForm() { formMsg.textContent = ''; $$('#x2-profileForm .bad').forEach(function (el) { el.classList.remove('bad'); }); }
+  function formFail(text, el) {
+    formMsg.textContent = text;
     el.classList.add('bad'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
     try { el.focus(); } catch (e) {}
   }
-
-  $('#profileForm').addEventListener('input', clearForm02);
-  $('#profileForm').addEventListener('change', clearForm02);
-  $('#btnP2FormBack').addEventListener('click', function () { go('p2-intro'); });
-
-  function doSave02() {
-    clearForm02();
-    var full = clean($('#fFull').value), grade = $('#fGrade').value, school = clean($('#fSchool').value), gn = clean($('#fGname').value);
-    var wa = normPhone($('#fGwa').value);
-    var ints = $$('#interests input').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
-    if (!NAME_RE.test(full)) return formFail02('Tulis nama lengkap anak (huruf saja, 2–40 huruf).', $('#fFull'));
-    if (!grade) return formFail02('Pilih kelasnya dulu, ya.', $('#fGrade'));
-    if (!NAME_RE.test(gn)) return formFail02('Tulis nama orang tua/wali (huruf saja, 2–40 huruf).', $('#fGname'));
-    if (!wa) return formFail02('Nomor WhatsApp belum pas. Contoh: 0812 3456 7890.', $('#fGwa'));
-    if (!ints.length) return formFail02('Pilih minimal satu hal yang kamu suka.', $('#interests'));
-    if (!$('#fConsent').checked) return formFail02('Orang tua/wali perlu mencentang persetujuan dulu.', $('#consentBox'));
-
-    var d = Store.read(), prev = (d.profile && d.profile.registrationSentAt) || null;
-    d.profile = {
-      fullName: full, grade: grade, school: school,
-      guardianName: gn, guardianWhatsapp: wa,
-      interests: ints, consentAt: iso(), registrationSentAt: prev
-    };
-    Store.write(d);
-    Store.enqueue('profile.saved', { participant: d.participant, profile: d.profile });
-    renderSend02();
-    go('p2-send');
+  function normPhone(v) {
+    var d = String(v).replace(/\D/g, '');
+    if (d.indexOf('0') === 0) d = '62' + d.slice(1); else if (d.indexOf('8') === 0) d = '62' + d;
+    return /^628\d{8,11}$/.test(d) ? d : null;
   }
-  wire('#profileForm', '#btnP2Save', doSave02);
+  $('#x2-profileForm').addEventListener('input', clearForm);
+  $('#x2-profileForm').addEventListener('change', clearForm);
+  $('#x2-btnFormBack').addEventListener('click', function () { go('intro'); });
+  function doSave() {
+    clearForm();
+    var full = clean($('#x2-fFull').value), grade = $('#x2-fGrade').value, school = clean($('#x2-fSchool').value), gn = clean($('#x2-fGname').value);
+    var wa = normPhone($('#x2-fGwa').value);
+    var ints = $$('#x2-interests input').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+    if (!NAME_RE.test(full)) return formFail('Tulis nama lengkap anak (huruf saja, 2–40 huruf).', $('#x2-fFull'));
+    if (!grade) return formFail('Pilih kelasnya dulu, ya.', $('#x2-fGrade'));
+    if (!NAME_RE.test(gn)) return formFail('Tulis nama orang tua/wali (huruf saja, 2–40 huruf).', $('#x2-fGname'));
+    if (!wa) return formFail('Nomor WhatsApp belum pas. Contoh: 0812 3456 7890.', $('#x2-fGwa'));
+    if (!ints.length) return formFail('Pilih minimal satu hal yang kamu suka.', $('#x2-interests'));
+    if (!$('#x2-fConsent').checked) return formFail('Orang tua/wali perlu mencentang persetujuan dulu.', $('#x2-consentBox'));
+    var d = readRec(), prev = d.profile && d.profile.registrationSentAt || null;
+    d.profile = { fullName: full, grade: grade, school: school, guardianName: gn, guardianWhatsapp: wa, interests: ints, consentAt: iso(), registrationSentAt: prev };
+    writeRec(d);
+    enqueue('profile.saved', { participant: d.participant, profile: d.profile });
+    renderSend(); go('send');
+  }
+  wire('#x2-profileForm', '#x2-btnSave', doSave);
 
+  // --- 3. Kirim ke WhatsApp penyelenggara
   function regMessage(p, f) {
     return ['Halo, saya orang tua/wali dari ' + f.fullName + '.',
       'Kami mendaftar untuk Damping Mission: Misi Piknik Bersama: Petualangan Pecahan.', '',
@@ -1444,60 +1521,217 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
       'Kesukaan anak: ' + f.interests.join(', '),
       'Avatar: ' + avatarById(p.avatarId).name,
       'Kode peserta: ' + p.code, '',
-      'Saya setuju data ini dipakai penyelenggara hanya untuk kegiatan ini.'].join('
-');
+      'Saya setuju data ini dipakai penyelenggara hanya untuk kegiatan ini.'].join('\n');
   }
-
-  function renderSend02() {
-    var d = Store.read(), text = regMessage(d.participant, d.profile);
-    $('#regPreview').textContent = text;
-    $('#btnP2Wa').setAttribute('href', 'https://wa.me/' + CONFIG.organizerWhatsapp + '?text=' + encodeURIComponent(text));
-    $('#p2ConfirmBox').hidden = true;
+  function renderSend() {
+    var d = readRec(), text = regMessage(d.participant, d.profile);
+    $('#x2-regPreview').textContent = text;
+    $('#x2-btnWa').setAttribute('href', 'https://wa.me/' + CONFIG.organizerWhatsapp + '?text=' + encodeURIComponent(text));
+    $('#x2-confirmBox').hidden = true;
   }
-
-  $('#btnP2Wa').addEventListener('click', function () {
-    $('#p2ConfirmBox').hidden = false;
-    setTimeout(function () { scrollToEl($('#p2ConfirmBox')); }, 150);
+  $('#x2-btnWa').addEventListener('click', function () {
+    $('#x2-confirmBox').hidden = false;   // belum dianggap terkirim sampai orang tua mengonfirmasi
+    setTimeout(function () { try { $('#x2-confirmBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {} }, 150);
   });
-  $('#btnP2NotYet').addEventListener('click', function () { $('#p2ConfirmBox').hidden = true; });
-  $('#btnP2Edit').addEventListener('click', function () { $('#btnP2Start').click(); });
-  $('#btnP2Sent').addEventListener('click', function () {
-    var d = Store.read();
+  $('#x2-btnNotYet').addEventListener('click', function () { $('#x2-confirmBox').hidden = true; });
+  $('#x2-btnEdit').addEventListener('click', function () { $('#x2-btnStart').click(); });
+  $('#x2-btnSent').addEventListener('click', function () {
+    var d = readRec();
     if (d.profile && !d.profile.registrationSentAt) {
-      d.profile.registrationSentAt = iso();
-      Store.write(d);
-      Store.enqueue('profile.sent_confirmed', { code: d.participant.code, at: d.profile.registrationSentAt });
+      d.profile.registrationSentAt = iso(); writeRec(d);
+      enqueue('profile.sent_confirmed', { code: d.participant.code, at: d.profile.registrationSentAt });
     }
-    finishStage02();
-    confetti(50);
+    finish(); confetti(50);
   });
-  $('#btnP2Later').addEventListener('click', function () { finishStage02(); });
+  $('#x2-btnLater').addEventListener('click', function () { finish(); });
 
-  function finishStage02() {
-    var d = Store.read();
-    Store.completeStage(STAGES.s2, { code: d.participant.code });
-    renderDone02();
-    go('p2-done');
+  // --- 4. Selesai
+  function finish() {
+    var d = readRec(), s = d.progress[CONFIG.stageId];
+    if (s.status !== 'completed') {
+      s.status = 'completed'; s.completedAt = iso(); writeRec(d);
+      enqueue('stage.completed', { stageId: CONFIG.stageId, completedAt: s.completedAt, code: d.participant.code });
+    }
+    renderDone(); go('done');
   }
-
-  function renderDone02() {
-    var d = Store.read(), sent = !!(d.profile && d.profile.registrationSentAt);
-    $('#p2DoneTitle').textContent = sent ? 'Data dirimu sudah dikirim!' : 'Data dirimu belum dikirim';
-    $('#p2DoneText').textContent = sent
+  function renderDone() {
+    var d = readRec(), sent = !!(d.profile && d.profile.registrationSentAt);
+    $('#x2-dTitle').textContent = sent ? 'Data dirimu sudah dikirim!' : 'Data dirimu belum dikirim';
+    $('#x2-doneText').textContent = sent
       ? 'Hebat, ' + d.participant.nickname + '! Data dirimu sudah dikirim ke penyelenggara lewat WhatsApp.'
       : 'Data dirimu baru tersimpan di perangkat ini. Minta orang tuamu mengirimkannya ke penyelenggara lewat WhatsApp.';
-    $('#p2DoneChip').textContent = sent ? 'Terkirim ✓' : 'Belum terkirim';
-    $('#p2DoneChip').className = 'chip ' + (sent ? '' : 'st-dibagikan');
-    $('#btnP2Resend').hidden = sent || !d.profile;
+    $('#x2-dChip').textContent = sent ? 'Terkirim ✓' : 'Belum terkirim';
+    $('#x2-dChip').className = 'chip ' + (sent ? '' : 'st-dibagikan');
+    $('#x2-btnResend').hidden = sent || !d.profile;
   }
-  $('#btnP2Resend').addEventListener('click', function () { renderSend02(); go('p2-send'); });
-  $('#btnToStage03').addEventListener('click', function () { enterStage03(); });
+  $('#x2-btnResend').addEventListener('click', function () { renderSend(); go('send'); });
+  $('#x2-btnNext').addEventListener('click', function () { DM.show(3); });
+
+  DM.register(2, boot);
+  DM.stage02 = { config: CONFIG };
+})();
+
+/* ===== TAHAP 03 · AJAK TEMAN ===== */
+(function () {
+  'use strict';
+  var DM = window.DampingMission;
 
   /* ==========================================================
-     LOGIKA TAHAP 03: AJAK TEMAN SATU PETUALANGAN
+     KONFIGURASI (diisi penyelenggara)
      ========================================================== */
-  var curInvite = null;
+  var CONFIG = {
+    missionId: 'piknik-pecahan',
+    stageId: '03-ajak-teman',
+    schemaVersion: 1,
+    storageKey: 'dampingMission:piknik-pecahan:v1',          // sama dengan HTML 01
+    invitesKey: 'dampingMission:piknik-pecahan:invites:v1',
+    outboxKey: 'dampingMission:piknik-pecahan:outbox:v1',
+    maxInvites: 3,
+    backendUrl: null,          // endpoint POST antrean kejadian. null = hanya simpan lokal (SIMULASI)
+    inviteBaseUrl: null,       // alamat web publik file ini, mis. 'https://contoh.id/02-ajak-teman.html'
+    // Informasi resmi kegiatan: isi oleh penyelenggara. null = tidak ditampilkan (tidak dikarang).
+    event: { date: null, time: null, place: null },
+    // Pengait backend: kembalikan { KODEUNDANGAN: 'dibuka'|'mendaftar'|'bergabung' } atau null.
+    fetchStatuses: function (codes) { return Promise.resolve(null); }
+  };
 
+  /*
+    Struktur catatan undangan (dibaca dashboard penyelenggara nanti):
+    { inviteCode, inviterCode, inviterNickname, inviterAvatarId, friendNickname,
+      guardianWhatsapp: "62812..." | null, guardianConsent: bool, guardianConsentAt,
+      createdAt, status: dibuat|dibagikan|dibuka|mendaftar|bergabung, statusHistory:[{status,at}] }
+  */
+  var STATUS = ['dibuat', 'dibagikan', 'dibuka', 'mendaftar', 'bergabung'];
+  var LABEL = { dibuat: 'Dibuat', dibagikan: 'Dibagikan', dibuka: 'Dibuka', mendaftar: 'Mendaftar', bergabung: 'Bergabung' };
+  var NICK_RE = /^[\p{L}][\p{L}\p{M}'’ -]{1,15}$/u;
+  var CODE_RE = /^[A-Z0-9-]{4,12}$/;
+  var INV_RE = /^[A-Z0-9]{6,12}$/;
+
+  var storage = DM.storage;
+  function iso() { return new Date().toISOString(); }
+  function jget(k, d) { try { var r = storage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+  function jset(k, v) { try { storage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------- Penyimpanan peserta (format sama dengan HTML 01) ---------- */
+  function blankRec() {
+    var p = {}; p[CONFIG.stageId] = { status: 'not_started', startedAt: null, completedAt: null };
+    return { schemaVersion: 1, missionId: CONFIG.missionId, participant: null, progress: p, createdAt: iso(), updatedAt: iso() };
+  }
+  function readRec() {
+    var d = jget(CONFIG.storageKey, null);
+    if (!d || d.schemaVersion !== 1 || !d.progress) return blankRec();
+    if (!d.progress[CONFIG.stageId]) d.progress[CONFIG.stageId] = { status: 'not_started', startedAt: null, completedAt: null };
+    return d;
+  }
+  function writeRec(d) { d.updatedAt = iso(); jset(CONFIG.storageKey, d); return d; }
+  function saveParticipant(p) {
+    var d = readRec();
+    d.participant = { code: p.code, nickname: p.nickname, avatarId: p.avatarId, joinedAt: p.joinedAt || null };
+    var s = d.progress[CONFIG.stageId];
+    if (s.status === 'not_started') { s.status = 'in_progress'; s.startedAt = iso(); }
+    writeRec(d);
+  }
+  function getInvites() { var l = jget(CONFIG.invitesKey, []); return Array.isArray(l) ? l : []; }
+  function saveInvites(l) { jset(CONFIG.invitesKey, l); }
+
+  /* Antrean kejadian untuk backend. Aman dipanggil walau backendUrl kosong. */
+  function enqueue(type, payload) {
+    var q = jget(CONFIG.outboxKey, []);
+    q.push({ type: type, at: iso(), missionId: CONFIG.missionId, payload: payload });
+    jset(CONFIG.outboxKey, q);
+    flush();
+  }
+  function flush() {
+    if (!CONFIG.backendUrl || typeof fetch !== 'function') return;
+    var q = jget(CONFIG.outboxKey, []);
+    if (!q.length) return;
+    try {
+      fetch(CONFIG.backendUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q), keepalive: true })
+        .then(function (r) { if (r.ok) storage.removeItem(CONFIG.outboxKey); }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- Token (base64url) ---------- */
+  function encodeToken(o) {
+    var bytes = new TextEncoder().encode(JSON.stringify(o)), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeToken(t) {
+    try {
+      var b = String(t).replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = atob(b), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
+  /* ==========================================================
+     AVATAR (sama dengan HTML 01)
+     ========================================================== */
+  var AVATARS = DM.AVATARS, hasAvatar = DM.hasAvatar, avatarById = DM.avatarById, avatarSVG = DM.avatarSVG;
+
+  /* ==========================================================
+     UTILITAS
+     ========================================================== */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = { intro: 1, form: 2, send: 3, team: 4, closing: 5 };
+  var current = null, dots = document.createElement('div');
+
+  function go(name) {
+    var next = $('#s3-' + name);
+    if (!next) return;
+    if (current) { current.hidden = true; current.classList.remove('is-active'); }
+    next.hidden = false; void next.offsetWidth; next.classList.add('is-active'); current = next;
+    var step = STEP[name];
+    dots.hidden = !step;
+    if (step) {
+      $$('i', dots).forEach(function (d, i) { d.className = (i + 1 < step) ? 'done' : (i + 1 === step ? 'on' : ''); });
+      dots.setAttribute('aria-label', step > 4 ? 'Semua langkah selesai' : 'Langkah ' + step + ' dari 4');
+    }
+    window.scrollTo(0, 0);
+    var f = $('[data-focus]', next);
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function confetti(n) {
+    if (reduce) return;
+    var layer = document.createElement('div'); layer.className = 'confetti'; layer.setAttribute('aria-hidden', 'true');
+    var colors = ['#ffc23d', '#f2802e', '#ee5b4f', '#5fb36a', '#2a9d8f', '#8e6bd1', '#8fd3e8'];
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      s.style.left = (Math.random() * 100) + '%'; s.style.background = colors[i % colors.length];
+      s.style.width = (6 + Math.random() * 6) + 'px'; s.style.height = (8 + Math.random() * 8) + 'px';
+      s.style.animationDelay = (Math.random() * 0.6) + 's'; s.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      s.style.setProperty('--dx', ((Math.random() * 2 - 1) * 90) + 'px'); s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      layer.appendChild(s);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 4800);
+  }
+  function flash(btn, text) {
+    var old = btn.textContent; btn.textContent = text;
+    setTimeout(function () { btn.textContent = old; }, 1600);
+  }
+  function copyText(text, btn) {
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t); flash(btn, ok ? 'Tersalin ✓' : 'Salin manual, ya');
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { flash(btn, 'Tersalin ✓'); }, fallback);
+    else fallback();
+  }
+  function normPhone(v) {
+    var d = String(v).replace(/\D/g, '');
+    if (d.indexOf('0') === 0) d = '62' + d.slice(1); else if (d.indexOf('8') === 0) d = '62' + d;
+    return /^628\d{8,11}$/.test(d) ? d : null;
+  }
   function randCode() {
     var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '', i, a = new Uint32Array(8);
     var c = window.crypto || window.msCrypto;
@@ -1518,7 +1752,7 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
     var tok = encodeToken({ v: 1, m: CONFIG.missionId, i: inv.inviteCode, n: inv.inviterNickname, a: inv.inviterAvatarId });
     return baseUrl() + '?undangan=' + inv.inviteCode + '#i=' + tok;
   }
-  function buildInviteMessage(inv) {
+  function buildMessage(inv) {
     var e = CONFIG.event, L = [
       'Hai! Aku ' + inv.inviterNickname + '.', '',
       'Aku mau mengajak ' + inv.friendNickname + ' ikut petualangan seru bersama Damping!', '',
@@ -1529,10 +1763,9 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
     if (e.time) info.push('Jam: ' + e.time);
     if (e.place) info.push('Lokasi: ' + e.place);
     if (info.length) L = L.concat([''], info);
-    return L.concat(['', 'Yuk, bergabung melalui undangan ini:', inviteLink(inv), '', 'Sampai ketemu di petualangan!']).join('
-');
+    return L.concat(['', 'Yuk, bergabung melalui undangan ini:', inviteLink(inv), '', 'Sampai ketemu di petualangan!']).join('\n');
   }
-  function inviteCounts() {
+  function counts() {
     var l = getInvites();
     return {
       made: l.length,
@@ -1541,7 +1774,7 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
     };
   }
   function statsHTML() {
-    var c = inviteCounts();
+    var c = counts();
     return '<div class="stat"><b>' + c.made + '</b><span>teman diundang</span></div>' +
       '<div class="stat"><b>' + c.shared + '</b><span>undangan dikirim</span></div>' +
       '<div class="stat"><b>' + c.joined + '</b><span>sudah bergabung</span></div>';
@@ -1559,136 +1792,180 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
     }
     return h + '</div>';
   }
-  function setInviteStatus(code, status) {
+  function setStatus(code, status) {
     var l = getInvites();
     for (var i = 0; i < l.length; i++) if (l[i].inviteCode === code) {
       if (l[i].status === status) return;
       l[i].status = status; l[i].statusHistory = (l[i].statusHistory || []).concat([{ status: status, at: iso() }]);
       saveInvites(l);
-      Store.enqueue('invite.status', { inviteCode: code, status: status });
+      enqueue('invite.status', { inviteCode: code, status: status });
       return;
     }
   }
 
-  function enterStage03() {
-    var rec = Store.read(), p = rec.participant;
-    if (!p) { go('envelope'); return; }
-    Store.markStarted(STAGES.s3);
-    var list = getInvites();
-    $('#introTeam').innerHTML = teamRow(p, list);
+  /* ==========================================================
+     ALUR PENGUNDANG
+     ========================================================== */
+  var P = null;          // peserta pengundang
+  var cur = null;        // undangan yang sedang dikirim
 
-    if (rec.progress[STAGES.s3].status === 'completed') {
-      renderClosing03(); go('p3-closing');
-    } else if (list.length) {
-      renderTeam03(); go('p3-team');
-    } else {
-      go('p3-intro');
+  function bootInviter() {
+    var hs = new URLSearchParams(location.hash.replace(/^#/, '')), tok = hs.get('p');
+    if (tok) {
+      var o = decodeToken(tok);
+      if (o && o.m === CONFIG.missionId && NICK_RE.test(clean(o.n)) && CODE_RE.test(String(o.c || '')) && hasAvatar(o.a)) {
+        saveParticipant({ code: o.c, nickname: clean(o.n), avatarId: o.a });
+      }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     }
+    P = readRec().participant;
+    if (!P) { buildGrid($('#x3-wGrid'), function (id) { wChosen = id; }); go('who'); return; }
+    start();
+  }
+  function start() {
+    var rec = readRec(), list = getInvites();
+    $('#x3-introTeam').innerHTML = teamRow(P, list);
+    if (rec.progress[CONFIG.stageId].status === 'completed') { renderClosing(); go('closing'); }
+    else if (list.length) { renderTeam(); go('team'); }
+    else go('intro');
   }
 
-  $('#btnP3Invite').addEventListener('click', openInviteForm);
-  $('#btnP3Skip').addEventListener('click', finishStage03);
+  // --- Cadangan identitas
+  var wChosen = null;
+  function buildGrid(grid, onPick) {
+    var btns = [];
+    function pick(id) {
+      onPick(id);
+      btns.forEach(function (b) { var on = b.dataset.id === id; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    }
+    AVATARS.forEach(function (a, idx) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'av'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.setAttribute('aria-label', a.name);
+      b.tabIndex = idx === 0 ? 0 : -1; b.dataset.id = a.id; b.style.setProperty('--bg', a.bg);
+      b.innerHTML = '<span class="av-img">' + avatarSVG(a) + '</span><span class="av-name">' + a.name + '</span>';
+      b.addEventListener('click', function () { pick(a.id); });
+      b.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return; e.preventDefault();
+        var n = (idx + d + AVATARS.length) % AVATARS.length; pick(AVATARS[n].id); btns[n].focus();
+      });
+      grid.appendChild(b); btns.push(b);
+    });
+  }
+  $('#x3-wCode').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); });
+  function doWho() {
+    var nm = clean($('#x3-wNick').value), cd = $('#x3-wCode').value, m = $('#x3-whoMsg');
+    function bad(t, el) { m.textContent = t; if (el) el.focus(); else try { m.scrollIntoView({ block: 'center' }); } catch (x) {} }
+    if (!NICK_RE.test(nm)) return bad('Nama panggilan pakai huruf saja ya (2–16 huruf).', $('#x3-wNick'));
+    if (cd && !CODE_RE.test(cd)) return bad('Kode peserta belum pas (4–12 huruf atau angka). Atau kosongkan saja.', $('#x3-wCode'));
+    if (!wChosen) return bad('Pilih salah satu avatar dulu, ya!');
+    m.textContent = '';
+    saveParticipant({ code: cd || ('UJI-' + randCode().slice(0, 4)), nickname: nm, avatarId: wChosen });
+    P = readRec().participant; start();
+  }
 
-  var fInvNick = $('#fInvNick'), fInvPhone = $('#fInvPhone'), fInvConsent = $('#fInvConsent'), invFormMsg = $('#invFormMsg');
-  function openInviteForm() {
+  // --- 1. Pembuka
+  $('#x3-btnInvite').addEventListener('click', function () { openForm(); });
+  $('#x3-btnSkip').addEventListener('click', function () { finish(); });
+
+  // --- 2. Form (orang tua / wali)
+  var fNick = $('#x3-fNick'), fPhone = $('#x3-fPhone'), fConsent = $('#x3-fConsent'), formMsg = $('#x3-formMsg');
+  function openForm() {
     var n = getInvites().length;
-    if (n >= CONFIG.maxInvites) { renderTeam03(); go('p3-team'); return; }
-    $('#slotInfo').textContent = 'Teman ke-' + (n + 1) + ' dari ' + CONFIG.maxInvites + '.';
-    invFormMsg.textContent = '';
-    go('p3-form');
+    if (n >= CONFIG.maxInvites) { renderTeam(); go('team'); return; }
+    $('#x3-slotInfo').textContent = 'Teman ke-' + (n + 1) + ' dari ' + CONFIG.maxInvites + '.';
+    formMsg.textContent = ''; go('form');
   }
-  function invFormFail(text, el) {
-    invFormMsg.textContent = text;
+  function formFail(text, el) {
+    formMsg.textContent = text;
     if (el) { el.classList.add('bad'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); el.focus(); }
   }
-  fInvPhone.addEventListener('input', function () {
-    $('#invConsentRow').hidden = !fInvPhone.value.replace(/\D/g, '').length;
-    invFormMsg.textContent = ''; fInvPhone.classList.remove('bad');
+  fPhone.addEventListener('input', function () {
+    $('#x3-consentRow').hidden = !fPhone.value.replace(/\D/g, '').length;
+    formMsg.textContent = ''; fPhone.classList.remove('bad');
   });
-  fInvNick.addEventListener('input', function () { invFormMsg.textContent = ''; fInvNick.classList.remove('bad'); });
-  $('#btnP3FormBack').addEventListener('click', function () {
-    if (getInvites().length) { renderTeam03(); go('p3-team'); } else go('p3-intro');
-  });
-
-  function doInvite03() {
-    var p = Store.read().participant;
-    var fn = clean(fInvNick.value), raw = fInvPhone.value.replace(/\D/g, ''), phone = null;
-    if (getInvites().length >= CONFIG.maxInvites) return invFormFail('Kamu sudah mengajak ' + CONFIG.maxInvites + ' teman.');
-    if (!NICK_RE.test(fn)) return invFormFail('Nama panggilan teman pakai huruf saja ya (2–16 huruf).', fInvNick);
-    if (getInvites().some(function (v) { return v.friendNickname.toLowerCase() === fn.toLowerCase(); })) return invFormFail('Nama ini sudah diundang. Pakai nama panggilan yang berbeda, ya.', fInvNick);
+  fNick.addEventListener('input', function () { formMsg.textContent = ''; fNick.classList.remove('bad'); });
+  $('#x3-btnFormBack').addEventListener('click', function () { if (getInvites().length) { renderTeam(); go('team'); } else go('intro'); });
+  function doInvite() {
+    var fn = clean(fNick.value), raw = fPhone.value.replace(/\D/g, ''), phone = null;
+    if (getInvites().length >= CONFIG.maxInvites) return formFail('Kamu sudah mengajak ' + CONFIG.maxInvites + ' teman.');
+    if (!NICK_RE.test(fn)) return formFail('Nama panggilan teman pakai huruf saja ya (2–16 huruf).', fNick);
+    if (getInvites().some(function (v) { return v.friendNickname.toLowerCase() === fn.toLowerCase(); })) return formFail('Nama ini sudah diundang. Pakai nama panggilan yang berbeda, ya.', fNick);
     if (raw.length) {
-      phone = normPhone(fInvPhone.value);
-      if (!phone) return invFormFail('Nomor WhatsApp belum pas. Contoh: 0812 3456 7890.', fInvPhone);
-      if (!fInvConsent.checked) return invFormFail('Centang persetujuan orang tua/wali teman dulu, atau kosongkan nomornya.', null);
+      phone = normPhone(fPhone.value);
+      if (!phone) return formFail('Nomor WhatsApp belum pas. Contoh: 0812 3456 7890.', fPhone);
+      if (!fConsent.checked) return formFail('Centang persetujuan orang tua/wali teman dulu, atau kosongkan nomornya.', null);
     }
     var t = iso();
     var inv = {
-      inviteCode: uniqueCode(), inviterCode: p.code, inviterNickname: p.nickname, inviterAvatarId: p.avatarId,
+      inviteCode: uniqueCode(), inviterCode: P.code, inviterNickname: P.nickname, inviterAvatarId: P.avatarId,
       friendNickname: fn, guardianWhatsapp: phone, guardianConsent: !!phone, guardianConsentAt: phone ? t : null,
       createdAt: t, status: 'dibuat', statusHistory: [{ status: 'dibuat', at: t }]
     };
     var l = getInvites(); l.push(inv); saveInvites(l);
-    Store.enqueue('invite.created', { invite: inv });
-    fInvNick.value = ''; fInvPhone.value = ''; fInvConsent.checked = false; $('#invConsentRow').hidden = true;
-    openInviteSend(inv.inviteCode);
+    enqueue('invite.created', { invite: inv });
+    fNick.value = ''; fPhone.value = ''; fConsent.checked = false; $('#x3-consentRow').hidden = true;
+    openSend(inv.inviteCode);
   }
-  wire('#inviteForm', '#btnP3Make', doInvite03);
+  /* Tombol tidak bergantung pada pengiriman <form> (sering diblokir di pratinjau/browser dalam aplikasi) */
+  function wire(formSel, btnSel, fn) {
+    $(btnSel).addEventListener('click', fn);
+    $(formSel).addEventListener('submit', function (e) { e.preventDefault(); });
+    $(formSel).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { e.preventDefault(); fn(); }
+    });
+  }
+  wire('#x3-whoForm', '#x3-btnWho', doWho);
+  wire('#x3-inviteForm', '#x3-btnMake', doInvite);
 
-  var invBox = $('#invMsgBox'), btnP3Wa = $('#btnP3Wa'), p3ConfirmBox = $('#p3ConfirmBox');
-  function openInviteSend(code) {
-    curInvite = getInvites().filter(function (v) { return v.inviteCode === code; })[0];
-    if (!curInvite) return;
-    $('#sInvName').textContent = curInvite.friendNickname;
-    $('#invCodeShow').textContent = curInvite.inviteCode;
-    invBox.value = buildInviteMessage(curInvite);
-    p3ConfirmBox.hidden = true;
-    $('#fileNote').hidden = !(location.protocol === 'file:' && !CONFIG.inviteBaseUrl);
-    updWa03();
-    go('p3-send');
+  // --- 3. Kirim WhatsApp
+  var box = $('#x3-msgBox'), btnWa = $('#x3-btnWa'), confirmBox = $('#x3-confirmBox');
+  function openSend(code) {
+    cur = getInvites().filter(function (v) { return v.inviteCode === code; })[0];
+    if (!cur) return;
+    $('#x3-sName').textContent = cur.friendNickname; $('#x3-codeShow').textContent = cur.inviteCode;
+    box.value = buildMessage(cur); confirmBox.hidden = true;
+    $('#x3-fileNote').hidden = !(location.protocol === 'file:' && !CONFIG.inviteBaseUrl);
+    updWa(); go('send');
   }
-  function updWa03() {
-    var ok = !!curInvite && invBox.value.indexOf(inviteLink(curInvite)) > -1;
-    $('#invSendMsg').textContent = ok ? '' : 'Tautan undangan hilang dari pesan. Tambahkan lagi, atau pilih "Kembalikan pesan awal".';
-    btnP3Wa.setAttribute('href', ok ? 'https://wa.me/?text=' + encodeURIComponent(invBox.value) : '#');
-    btnP3Wa.classList.toggle('off', !ok);
-    btnP3Wa.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  function updWa() {
+    var ok = !!cur && box.value.indexOf(inviteLink(cur)) > -1;
+    $('#x3-sendMsg').textContent = ok ? '' : 'Tautan undangan hilang dari pesan. Tambahkan lagi, atau pilih "Kembalikan pesan awal".';
+    btnWa.setAttribute('href', ok ? 'https://wa.me/?text=' + encodeURIComponent(box.value) : '#');
+    btnWa.classList.toggle('off', !ok); btnWa.setAttribute('aria-disabled', ok ? 'false' : 'true');
   }
-  invBox.addEventListener('input', updWa03);
-  $('#btnP3Restore').addEventListener('click', function () { if (curInvite) { invBox.value = buildInviteMessage(curInvite); updWa03(); } });
-  $('#btnP3Copy').addEventListener('click', function () { copyText(invBox.value, this); });
-  btnP3Wa.addEventListener('click', function (e) {
-    if (btnP3Wa.classList.contains('off')) { e.preventDefault(); return; }
-    p3ConfirmBox.hidden = false;
-    Store.enqueue('invite.whatsapp_opened', { inviteCode: curInvite.inviteCode });
-    setTimeout(function () { scrollToEl(p3ConfirmBox); }, 150);
+  box.addEventListener('input', updWa);
+  $('#x3-btnRestore').addEventListener('click', function () { if (cur) { box.value = buildMessage(cur); updWa(); } });
+  $('#x3-btnCopy').addEventListener('click', function () { copyText(box.value, this); });
+  btnWa.addEventListener('click', function (e) {
+    if (btnWa.classList.contains('off')) { e.preventDefault(); return; }
+    confirmBox.hidden = false;   // belum dianggap terkirim sampai orang tua mengonfirmasi
+    enqueue('invite.whatsapp_opened', { inviteCode: cur.inviteCode });
+    setTimeout(function () { try { confirmBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (x) {} }, 150);
   });
-  $('#btnP3Sent').addEventListener('click', function () {
-    setInviteStatus(curInvite.inviteCode, 'dibagikan');
-    renderTeam03();
-    go('p3-team');
-    confetti(36);
+  $('#x3-btnSent').addEventListener('click', function () {
+    setStatus(cur.inviteCode, 'dibagikan'); renderTeam(); go('team'); confetti(36);
   });
-  $('#btnP3NotYet').addEventListener('click', function () { p3ConfirmBox.hidden = true; });
-  $('#btnP3Later').addEventListener('click', function () { renderTeam03(); go('p3-team'); });
+  $('#x3-btnNotYet').addEventListener('click', function () { confirmBox.hidden = true; });
+  $('#x3-btnLater').addEventListener('click', function () { renderTeam(); go('team'); });
 
-  function renderTeam03() {
-    var p = Store.read().participant, list = getInvites();
-    $('#teamRow').innerHTML = teamRow(p, list);
-    var ul = $('#invList'); ul.innerHTML = '';
+  // --- 4. Tim
+  function renderTeam() {
+    var list = getInvites();
+    $('#x3-teamRow').innerHTML = teamRow(P, list);
+    var ul = $('#x3-invList'); ul.innerHTML = '';
     list.forEach(function (v) {
       var li = document.createElement('li');
       li.innerHTML = '<span class="ini">' + esc(v.friendNickname.charAt(0).toUpperCase()) + '</span><span class="who"><b>' + esc(v.friendNickname) + '</b><small>' +
         (v.guardianWhatsapp ? 'WA orang tua •••' + v.guardianWhatsapp.slice(-3) : 'Tanpa nomor WA') + '</small></span><span class="chip st-' + v.status + '">' + LABEL[v.status] + '</span>';
       if (v.status === 'dibuat') {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Kirim';
-        b.addEventListener('click', function () { openInviteSend(v.inviteCode); });
-        li.appendChild(b);
+        b.addEventListener('click', function () { openSend(v.inviteCode); }); li.appendChild(b);
       }
       ul.appendChild(li);
     });
-    $('#teamStats').innerHTML = statsHTML();
-    $('#simNote').textContent = simText();
-    $('#btnP3More').hidden = list.length >= CONFIG.maxInvites;
+    $('#x3-teamStats').innerHTML = statsHTML(); $('#x3-simNote').textContent = simText();
+    $('#x3-btnMore').hidden = list.length >= CONFIG.maxInvites;
     refreshRemote();
   }
   function refreshRemote() {
@@ -1702,98 +1979,69 @@ details.pv pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;paddin
         var s = map[v.inviteCode];
         if (s && STATUS.indexOf(s) > STATUS.indexOf(v.status)) { v.status = s; v.statusHistory.push({ status: s, at: iso() }); changed = true; }
       });
-      if (changed) { saveInvites(l); if (current && current.id === 's-p3-team') renderTeam03(); }
+      if (changed) { saveInvites(l); if (current && current.id === 's3-team') renderTeam(); }
     }).catch(function () {});
   }
-  $('#btnP3More').addEventListener('click', openInviteForm);
-  $('#btnP3More2').addEventListener('click', function () { if (getInvites().length < CONFIG.maxInvites) openInviteForm(); });
-  $('#btnP3Finish').addEventListener('click', finishStage03);
+  $('#x3-btnMore').addEventListener('click', openForm);
+  $('#x3-btnMore2').addEventListener('click', function () { if (getInvites().length >= CONFIG.maxInvites) return; openForm(); });
+  $('#x3-btnFinish').addEventListener('click', function () { finish(); });
 
-  function finishStage03() {
-    Store.completeStage(STAGES.s3, { counts: inviteCounts() });
-    renderClosing03();
-    go('p3-closing');
-    confetti(60);
+  // --- 5. Penutup
+  function finish() {
+    var d = readRec(), s = d.progress[CONFIG.stageId];
+    if (s.status !== 'completed') {
+      s.status = 'completed'; s.completedAt = iso(); writeRec(d);
+      enqueue('stage.completed', { stageId: CONFIG.stageId, completedAt: s.completedAt, participant: d.participant, counts: counts() });
+    }
+    renderClosing(); go('closing'); confetti(60);
   }
-  function renderClosing03() {
-    var p = Store.read().participant, l = getInvites();
-    $('#closeTeam').innerHTML = teamRow(p, l);
-    $('#closeStats').innerHTML = statsHTML();
-    $('#closeNote').textContent = simText();
-    $('#btnP3More2').hidden = l.length >= CONFIG.maxInvites;
+  function renderClosing() {
+    var l = getInvites();
+    $('#x3-closeTeam').innerHTML = teamRow(P, l); $('#x3-closeStats').innerHTML = statsHTML(); $('#x3-closeNote').textContent = simText();
+    $('#x3-btnMore2').hidden = l.length >= CONFIG.maxInvites;
   }
 
   /* ==========================================================
-     ALUR PENERIMA UNDANGAN (TERINTEGRASI LANGSUNG KE TAHAP 01)
+     ALUR PENERIMA UNDANGAN
      ========================================================== */
-  function bootRecipient(invCode) {
+  function bootRecipient(code) {
     var hs = new URLSearchParams(location.hash.replace(/^#/, '')), o = decodeToken(hs.get('i') || ''), nm = null, av = null;
-    if (o && o.m === CONFIG.missionId && o.i === invCode) {
+    if (o && o.m === CONFIG.missionId && o.i === code) {
       if (NICK_RE.test(clean(o.n))) nm = clean(o.n);
       if (hasAvatar(o.a)) av = o.a;
     }
-    $('#rTitle').textContent = (nm || 'Seorang teman') + ' mengajak kamu ikut petualangan!';
-    $('#rInviter').textContent = nm || 'Teman petualang';
-    $('#rAvatar').innerHTML = avatarSVG(avatarById(av));
-    var e = CONFIG.event, ul = $('#rInfo'), items = [];
-    ul.innerHTML = '';
+    $('#x3-rTitle').textContent = (nm || 'Seorang teman') + ' mengajak kamu ikut petualangan!';
+    $('#x3-rInviter').textContent = nm || 'Teman petualang';
+    $('#x3-rAvatar').innerHTML = avatarSVG(avatarById(av));
+    var e = CONFIG.event, ul = $('#x3-rInfo'), items = [];
     if (e.date) items.push('📅 ' + e.date);
     if (e.time) items.push('⏰ ' + e.time);
     if (e.place) items.push('📍 ' + e.place);
     if (!items.length) items.push('ℹ️ Tanggal, jam, dan lokasi akan diumumkan resmi oleh penyelenggara.');
     items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
 
-    var seenKey = CONFIG.invitesKey + ':seen:' + invCode;
-    if (!storage.getItem(seenKey)) {
-      storage.setItem(seenKey, '1');
-      Store.enqueue('invite.opened', { inviteCode: invCode, openedAt: iso() });
-    }
+    var seenKey = CONFIG.invitesKey + ':seen:' + code;
+    if (!storage.getItem(seenKey)) { storage.setItem(seenKey, '1'); enqueue('invite.opened', { inviteCode: code, openedAt: iso() }); }
 
-    $('#btnJoinMe').addEventListener('click', function () {
-      var d = Store.read();
-      d.invitedByCode = invCode;
-      Store.write(d);
-      Store.enqueue('invite.registration_started', { inviteCode: invCode, at: iso() });
-      try { history.replaceState(null, '', location.pathname); } catch (err) {}
-      go('envelope');
+    $('#x3-btnJoinMe').addEventListener('click', function () {
+      enqueue('invite.registration_started', { inviteCode: code, at: iso() });
+      DM.beginAsInvitee(code);
     });
-    go('p3-recv');
+    go('recv');
   }
 
   /* ==========================================================
-     MULAI APLIKASI TERPADU
+     MULAI
      ========================================================== */
-  var qs = new URLSearchParams(location.search);
-  var preCode = qs.get('kode') || qs.get('code');
-  if (preCode) code.value = cleanCode(preCode).slice(0, 12);
+  var qs = new URLSearchParams(location.search), inv = String(qs.get('undangan') || '').toUpperCase();
+  DM.register(3, bootInviter);
+  if (INV_RE.test(inv)) DM.setRecipient(function () { bootRecipient(inv); });
 
-  var invParam = String(qs.get('undangan') || '').toUpperCase();
-  var initialRec = Store.read();
-
-  if (INV_RE.test(invParam) && !initialRec.participant) {
-    bootRecipient(invParam);
-  } else if (initialRec.participant) {
-    if (initialRec.progress[STAGES.s3].status === 'completed') {
-      renderClosing03(); go('p3-closing');
-    } else if (initialRec.progress[STAGES.s2].status === 'completed') {
-      enterStage03();
-    } else if (initialRec.progress[STAGES.s1].status === 'completed') {
-      enterStage02();
-    } else {
-      renderJoined01(initialRec.participant); go('joined');
-    }
-  } else {
-    go('envelope');
-  }
-
-  window.DampingMission = {
-    config: CONFIG,
-    store: Store,
-    avatars: AVATARS.map(function (a) { return { id: a.id, name: a.name }; }),
-    invites: getInvites,
-    counts: inviteCounts
-  };
+  window.DampingMission = window.DampingMission || {};
+  window.DampingMission.stage03 = { config: CONFIG, invites: getInvites, counts: counts };
 })();
+
+DampingMission.boot();
 </script>
 </body>
 </html>
